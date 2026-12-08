@@ -1,0 +1,9 @@
+# Phase 7: Django app and worker, run on the laptop (CPU only).
+Django>=5.0
+djangorestframework
+celery>=5.4
+redis
+onnxruntime
+opencv-python-headless
+numpy
+pandas

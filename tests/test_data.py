@@ -1,0 +1,81 @@
+"""Tests for indexing and frame helpers. They need no PyTorch and no real videos."""
+
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from shoplift_core.data.index import build_index, summarize, unique_clips
+from shoplift_core.data.video import mask_overlays, segment_indices, uniform_indices
+from shoplift_core.paths import find_data_root
+
+
+def make_tree(tmp_path: Path) -> Path:
+    root = tmp_path / "input" / "my-dataset" / "Shop DataSet"
+    normal, theft = root / "non shop lifters", root / "shop lifters"
+    normal.mkdir(parents=True)
+    theft.mkdir()
+    for k in (0, 1, 10, 11):
+        (normal / f"shop_lifter_n_{k}.mp4").write_bytes(b"x")
+    for k in (0, 1, 10):                      # 11 has no copy
+        (normal / f"shop_lifter_n_{k}_1.mp4").write_bytes(b"x")
+    (normal / "videppppsss_3.mp4").write_bytes(b"x")
+    (theft / "shop_lifter_1.mp4").write_bytes(b"x")
+    (theft / "videppppsss_3.mp4").write_bytes(b"x")
+    (theft / "notes.txt").write_text("not a video")
+    return root
+
+
+def test_duplicates_are_flagged_and_dropped(tmp_path):
+    index = build_index(make_tree(tmp_path))
+    assert len(index) == 10
+    assert index["is_duplicate"].sum() == 3
+    row = index[index["rel_path"] == "non shop lifters/shop_lifter_n_10_1.mp4"].iloc[0]
+    assert row["duplicate_of"] == "non shop lifters/shop_lifter_n_10.mp4"
+    assert row["family"] == "shop_lifter_n" and row["number"] == 10
+    clips = unique_clips(index)
+    assert len(clips) == 7
+    assert (clips["label"] == 0).sum() == 5 and (clips["label"] == 1).sum() == 2
+
+
+def test_same_family_name_in_both_classes_stays_separate(tmp_path):
+    index = build_index(make_tree(tmp_path))
+    keys = set(unique_clips(index)["family_key"])
+    assert keys == {"normal/shop_lifter_n", "normal/videppppsss", "shoplifting/shop_lifter", "shoplifting/videppppsss"}
+    assert summarize(index)["unique_by_class"] == {"normal": 5, "shoplifting": 2}
+
+
+def test_find_data_root_searches_down(tmp_path, monkeypatch):
+    monkeypatch.delenv("SHOPLIFT_DATA_ROOT", raising=False)
+    root = make_tree(tmp_path)
+    assert find_data_root([tmp_path / "input"]) == root
+    monkeypatch.setenv("SHOPLIFT_DATA_ROOT", str(root))
+    assert find_data_root(["/does/not/exist"]) == root
+
+
+def test_find_data_root_explains_failure(tmp_path, monkeypatch):
+    monkeypatch.delenv("SHOPLIFT_DATA_ROOT", raising=False)
+    with pytest.raises(FileNotFoundError):
+        find_data_root([tmp_path])
+
+
+def test_mask_covers_clock_and_label_only():
+    frame = np.full((576, 704, 3), 255, np.uint8)
+    mask_overlays(frame)
+    assert frame[20, 600].sum() == 0        # clock
+    assert frame[560, 30].sum() == 0        # "IPC" label
+    assert frame[300, 300].sum() == 765     # scene untouched
+    small = np.full((288, 352, 3), 255, np.uint8)
+    mask_overlays(small)                    # scales to other sizes
+    assert small[10, 300].sum() == 0 and small[150, 150].sum() == 765
+
+
+def test_sampling_indices():
+    idx = uniform_indices(300, 16)
+    assert len(idx) == 16 and idx.min() >= 0 and idx.max() < 300 and np.all(np.diff(idx) > 0)
+    short = uniform_indices(5, 16)          # short clips repeat frames
+    assert len(short) == 16 and short.max() == 4 and np.all(np.diff(short) >= 0)
+    rng = np.random.default_rng(0)
+    for n in (150, 300, 525, 7):
+        seg = segment_indices(n, 16, rng)
+        assert len(seg) == 16 and seg.min() >= 0 and seg.max() < n and np.all(np.diff(seg) >= 0)

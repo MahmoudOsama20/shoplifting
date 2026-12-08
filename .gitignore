@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data and artefacts: never commit videos, caches or weights
+*.mp4
+*.avi
+*.mkv
+*.zip
+data/raw/
+data/cache/
+outputs/
+runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+
+# Django (Phase 7)
+webapp/media/
+webapp/db.sqlite3
+.env

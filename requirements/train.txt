@@ -1,0 +1,13 @@
+# Training environment (Kaggle has most of these preinstalled).
+# The exact versions of a working Kaggle session are frozen in reports/phase1/env-lock-kaggle.txt.
+torch>=2.3
+torchvision
+numpy
+pandas
+scikit-learn
+opencv-python-headless
+matplotlib
+pyyaml
+pytest
+pytesseract   # Phase 2: reads the burned-in clock; also needs the tesseract binary (apt-get install tesseract-ocr)
+# Track B adds ultralytics and transformers in its own notebooks.
