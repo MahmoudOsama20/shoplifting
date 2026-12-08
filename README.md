@@ -6,8 +6,8 @@ The data is the *Shop DataSet*: 855 MP4 files from one fixed camera in one shop,
 
 ## Status
 
-- [x] **Phase 1 – Setup**: repository, data index, video reader, GPU smoke test
-- [ ] Phase 2 – Data audit: clock OCR, sessions, actors, frozen splits, shortcut baselines
+- [x] **Phase 1 – Setup**: repository, data index, video reader, GPU smoke test (passed on Kaggle: 2× T4, PyTorch 2.11, CUDA 13.0)
+- [ ] **Phase 2 – Data audit**: exact copies, clock OCR, sessions and time blocks, locked stress test, frozen folds, shortcut baselines (notebook ready, run it on Kaggle)
 - [ ] Phase 3 – Pipeline: person crops, sampling, augmentation, cache
 - [ ] Phase 4 – Track A: R(2+1)D 3D CNN, CNN + BiGRU, video transformer (from scratch)
 - [ ] Phase 5 – Track B: person tubes, pretrained video encoder, pose stream, fusion
@@ -25,6 +25,15 @@ The data is the *Shop DataSet*: 855 MP4 files from one fixed camera in one shop,
 
 The notebook finds the dataset by itself under `/kaggle/input`, whatever the dataset is called.
 
+## Phase 2 on Kaggle
+
+1. Push the latest code to GitHub.
+2. On Kaggle: **New Notebook → File → Import Notebook** → `notebooks/01_phase2_data_audit.ipynb`.
+3. Settings: **Accelerator = None** (CPU is enough), **Internet = On**. **Add Input** → the Shop DataSet dataset.
+4. **Run All** (about 5 minutes). It passes when the last cell prints `Phase 2 checks passed`.
+5. If a clock cannot be read, the notebook shows the crops and prints the clips to add to `MANUAL_CLOCK` in its first cell; then run again from section 7.
+6. Download `phase2_outputs.zip` from the Output panel, unzip it into this folder (it adds `data/clips.csv`, `data/sessions.csv`, `data/splits.json` and `reports/phase2/`), commit and push. `data/splits.json` is then frozen.
+
 ## Local setup (light)
 
 The laptop is for editing code and, in Phase 7, the Django app. Training runs on Kaggle.
@@ -32,8 +41,8 @@ The laptop is for editing code and, in Phase 7, the Django app. Training runs on
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows; on Linux/macOS: source .venv/bin/activate
-pip install -e . opencv-python-headless pytest
-pytest                          # data tests; they need no GPU and no videos
+pip install -e . opencv-python-headless scikit-learn pytest
+pytest                          # unit tests; they need no GPU and no real videos
 ```
 
 To run anything against the videos locally, point the code at the folder that holds the two class folders:
@@ -47,7 +56,8 @@ set SHOPLIFT_DATA_ROOT=E:\Cellula Technologies\P3\Shop DataSet      # Windows (c
 - Never commit videos, caches or weights (see `.gitignore`).
 - Always use `unique_clips(build_index(root))`, never the raw file list.
 - Every frame goes through `mask_overlays` (clock and camera label) before any model sees it.
-- Splits are grouped by recording session (Phase 2); never split clips at random.
+- Every evaluation uses the folds in `data/splits.json`: grouped by recording session, never random. The stress test in it is used once, in Phase 6.
+- Every results table shows the shortcut baselines (time of day, empty shop, clothing colours) beside the model.
 
 ## Layout
 
@@ -55,12 +65,14 @@ set SHOPLIFT_DATA_ROOT=E:\Cellula Technologies\P3\Shop DataSet      # Windows (c
 shoplifting/
 ├── configs/              one YAML per experiment (from Phase 3)
 ├── data/                 clips.csv, splits.json (videos stay outside git)
-├── notebooks/            00_phase1_setup, then one notebook per phase
+├── notebooks/            00_phase1_setup, 01_phase2_data_audit, then one per phase
 ├── reports/              results and environment locks, per phase
 ├── requirements/         train.txt (Kaggle), web.txt (Django, Phase 7)
 ├── src/shoplift_core/    shared by training and the Django worker
 │   ├── paths.py          find the dataset on Kaggle or locally
-│   ├── data/             index.py, video.py, dataset.py
+│   ├── data/             index, video, audit (clock OCR), sessions, splits, dataset
+│   ├── baselines.py      shortcut baselines (Phase 2, then beside every result)
+│   ├── viz.py            audit figures
 │   ├── models/           smoke3d.py now; Track A models in Phase 4
 │   └── smoke_test.py     Phase 1 GPU check
 ├── tests/                pytest tests

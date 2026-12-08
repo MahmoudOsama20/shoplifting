@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "device": "cuda",
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "mixed_precision": true,
+  "data_root": "/kaggle/input/datasets/mahmoudosamahassan/shop-dataset/Shop DataSet",
+  "dataset": {
+    "files": 855,
+    "duplicate_copies": 218,
+    "unique_clips": 637,
+    "unique_by_class": {
+      "normal": 313,
+      "shoplifting": 324
+    },
+    "unique_by_family": {
+      "normal/shop_lifter_n": 218,
+      "normal/videossssstttsss": 9,
+      "normal/videppppsss": 86,
+      "shoplifting/shop_lifter": 129,
+      "shoplifting/videmmmmmmsss": 18,
+      "shoplifting/videppppsss": 56,
+      "shoplifting/videyyyyyynnnnnnzzzzzyyyss": 30,
+      "shoplifting/videyyyyyyyyyss": 66,
+      "shoplifting/videyyyyyyzzzzzyyyss": 25
+    }
+  },
+  "clips_used": [
+    "non shop lifters/shop_lifter_n_0.mp4",
+    "shop lifters/shop_lifter_0.mp4"
+  ],
+  "labels": [
+    0,
+    1
+  ],
+  "batch_shape": [
+    2,
+    3,
+    16,
+    112,
+    112
+  ],
+  "losses": [
+    0.69565,
+    0.66386
+  ],
+  "eval_probabilities": [
+    0.4896,
+    0.4921
+  ],
+  "data_seconds": 1.23,
+  "step_seconds": 5.563,
+  "peak_gpu_memory_mb": 45.1,
+  "commit": "b8f75f5"
+}

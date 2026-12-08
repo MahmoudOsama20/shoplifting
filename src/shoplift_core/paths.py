@@ -18,12 +18,14 @@ def is_data_root(path: Path) -> bool:
     return all((path / name).is_dir() for name in CLASS_DIRS)
 
 
-def find_data_root(search_roots: Iterable[str | Path] | None = None, max_depth: int = 4) -> Path:
+def find_data_root(search_roots: Iterable[str | Path] | None = None, max_depth: int = 6) -> Path:
     """Return the folder that contains 'shop lifters' and 'non shop lifters'.
 
     Order of search: the SHOPLIFT_DATA_ROOT environment variable, then each
     search root (default /kaggle/input), breadth first, up to `max_depth`
     levels down. The Kaggle dataset slug therefore never has to be typed.
+    (Kaggle mounts datasets at /kaggle/input/datasets/<owner>/<slug>/..., so the
+    class folders sit 4 levels down; the default depth leaves room to spare.)
     """
     roots: list[Path] = []
     env = os.environ.get("SHOPLIFT_DATA_ROOT")
