@@ -1,0 +1,191 @@
+{
+  "phase": 3,
+  "commit": "ec3dbfa",
+  "clips": 637,
+  "errors": [],
+  "frames": 41400,
+  "cache_gb": 4.02,
+  "decoded_vs_planned_mismatch": 0,
+  "person_fraction": {
+    "normal": {
+      "count": 313.0,
+      "mean": 0.914,
+      "std": 0.202,
+      "min": 0.0,
+      "25%": 0.945,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "shoplifting": {
+      "count": 324.0,
+      "mean": 0.948,
+      "std": 0.079,
+      "min": 0.543,
+      "25%": 0.908,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 1.0
+    }
+  },
+  "clips_person_below_half": 20,
+  "tube_side": {
+    "count": 637.0,
+    "mean": 169.6,
+    "std": 46.6,
+    "min": 96.0,
+    "25%": 127.0,
+    "50%": 162.0,
+    "75%": 208.0,
+    "max": 288.0
+  },
+  "eval_spans_per_clip": {
+    "1": 624,
+    "2": 11,
+    "3": 1,
+    "7": 1
+  },
+  "tube_shortcut": [
+    {
+      "baseline": "Empty shop, whole frame",
+      "protocol": "random 5-fold",
+      "n": 485,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "roc_auc_std": 0.0
+    },
+    {
+      "baseline": "Empty shop, whole frame",
+      "protocol": "grouped 5-fold",
+      "n": 485,
+      "accuracy": 0.902,
+      "balanced_accuracy": 0.93,
+      "roc_auc": 0.906,
+      "roc_auc_std": 0.189
+    },
+    {
+      "baseline": "Empty shop, whole frame",
+      "protocol": "stress test",
+      "n": 152,
+      "accuracy": 0.572,
+      "balanced_accuracy": 0.403,
+      "roc_auc": 0.0,
+      "roc_auc_std": NaN
+    },
+    {
+      "baseline": "Empty shop, inside the tube",
+      "protocol": "random 5-fold",
+      "n": 485,
+      "accuracy": 0.689,
+      "balanced_accuracy": 0.664,
+      "roc_auc": 0.716,
+      "roc_auc_std": 0.073
+    },
+    {
+      "baseline": "Empty shop, inside the tube",
+      "protocol": "grouped 5-fold",
+      "n": 485,
+      "accuracy": 0.539,
+      "balanced_accuracy": 0.579,
+      "roc_auc": 0.592,
+      "roc_auc_std": 0.15
+    },
+    {
+      "baseline": "Empty shop, inside the tube",
+      "protocol": "stress test",
+      "n": 152,
+      "accuracy": 0.322,
+      "balanced_accuracy": 0.301,
+      "roc_auc": 0.266,
+      "roc_auc_std": NaN
+    }
+  ],
+  "normalisation": {
+    "tube": {
+      "mean": [
+        0.4587,
+        0.4249,
+        0.3926
+      ],
+      "std": [
+        0.1879,
+        0.2065,
+        0.2481
+      ]
+    },
+    "context": {
+      "mean": [
+        0.461,
+        0.4455,
+        0.426
+      ],
+      "std": [
+        0.2103,
+        0.2302,
+        0.2701
+      ]
+    }
+  },
+  "loader": {
+    "tube/train": {
+      "items": 290,
+      "batch": [
+        16,
+        3,
+        16,
+        112,
+        112
+      ],
+      "mean": 0.013,
+      "std": 1.078,
+      "seconds_first_batch": 1.67
+    },
+    "tube/val": {
+      "items": 84,
+      "batch": [
+        16,
+        3,
+        16,
+        112,
+        112
+      ],
+      "mean": 0.173,
+      "std": 0.981,
+      "seconds_first_batch": 0.57
+    },
+    "context/train": {
+      "items": 290,
+      "batch": [
+        16,
+        3,
+        16,
+        112,
+        136
+      ],
+      "mean": -0.026,
+      "std": 0.901,
+      "seconds_first_batch": 1.24
+    },
+    "context/val": {
+      "items": 84,
+      "batch": [
+        16,
+        3,
+        16,
+        112,
+        136
+      ],
+      "mean": -0.03,
+      "std": 0.993,
+      "seconds_first_batch": 0.46
+    }
+  },
+  "checks": {
+    "every clip cached": true,
+    "all 637 clips present": true,
+    "a person found in most frames of at least 90% of the clips": true,
+    "the tube hides most of the shop layout (grouped AUC lower than the whole frame)": true,
+    "the PyTorch loader returns (16, 3, 16, H, W) batches": true
+  }
+}

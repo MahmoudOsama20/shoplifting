@@ -1,0 +1,7 @@
+baseline,protocol,n,accuracy,balanced_accuracy,roc_auc,roc_auc_std
+"Empty shop, whole frame",random 5-fold,485,1.0,1.0,1.0,0.0
+"Empty shop, whole frame",grouped 5-fold,485,0.902,0.93,0.906,0.189
+"Empty shop, whole frame",stress test,152,0.572,0.403,0.0,
+"Empty shop, inside the tube",random 5-fold,485,0.689,0.664,0.716,0.073
+"Empty shop, inside the tube",grouped 5-fold,485,0.539,0.579,0.592,0.15
+"Empty shop, inside the tube",stress test,152,0.322,0.301,0.266,
