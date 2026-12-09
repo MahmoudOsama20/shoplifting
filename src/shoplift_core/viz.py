@@ -201,3 +201,69 @@ def clock_check_sheet(clips: pd.DataFrame, root: str | Path, path: str | Path | 
     if path:
         cv2.imwrite(str(path), sheet)
     return sheet
+
+
+def tube_sheet(cache, rel_paths, path: str | Path | None = None, per_clip: int = 8) -> np.ndarray:
+    """One row per clip: `per_clip` tube frames with the moving pixels outlined in green."""
+    rows = []
+    for rel in rel_paths:
+        n = cache.n_frames(rel)
+        idx = np.linspace(0, n - 1, per_clip).astype(int)
+        tiles = []
+        for f, m in zip(cache.frames(rel, idx), cache.masks(rel, idx)):
+            f = f.copy()
+            contours, _ = cv2.findContours(m.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            cv2.drawContours(f, contours, -1, (0, 220, 0), 1)
+            tiles.append(np.pad(f, ((2, 2), (2, 2), (0, 0)), constant_values=255))
+        label = np.full((tiles[0].shape[0], 230, 3), 255, np.uint8)
+        name = rel.split("/")[-1]
+        cls = "shoplifting" if rel.startswith("shop lifters") else "normal"
+        cv2.putText(label, name[:28], (4, 56), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (25, 25, 25), 1, cv2.LINE_AA)
+        cv2.putText(label, cls, (4, 78), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (102, 102, 102), 1, cv2.LINE_AA)
+        rows.append(np.hstack([label] + tiles))
+    sheet = np.vstack(rows)
+    if path:
+        cv2.imwrite(str(path), cv2.cvtColor(sheet, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    return sheet
+
+
+def augmentation_sheet(cache, rel_paths, path: str | Path | None = None, t: int = 8, seed: int = 0) -> np.ndarray:
+    """Per clip three rows: tube frames, the same with an other-class background, then augmented."""
+    from .data.augment import ClipAugment, background_swap
+    from .data.sampling import train_indices
+
+    rng = np.random.default_rng(seed)
+    aug = ClipAugment(size=(128, 128))
+    idx_table = cache.index.set_index("rel_path")
+    rows = []
+    for rel in rel_paths:
+        idx = train_indices(cache.n_frames(rel), t, rng)
+        frames = cache.frames(rel, idx)
+        other = cache.index.loc[cache.index["label"] != idx_table.at[rel, "label"], "session"].unique()
+        donor = cache.background(other[int(rng.integers(len(other)))])
+        swapped = background_swap(frames, cache.masks(rel, idx), donor, cache.boxes(rel, idx))
+        for row in (frames, swapped, aug(swapped, rng)):
+            rows.append(np.hstack([np.pad(f, ((2, 2), (2, 2), (0, 0)), constant_values=255) for f in row]))
+        rows.append(np.full((10, rows[-1].shape[1], 3), 255, np.uint8))
+    sheet = np.vstack(rows)
+    if path:
+        cv2.imwrite(str(path), cv2.cvtColor(sheet, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    return sheet
+
+
+def background_sheet(cache, path: str | Path | None = None, cols: int = 6) -> np.ndarray:
+    """The empty shop of every session, labelled, in clock order: how the layout changes."""
+    sessions = cache.index.drop_duplicates("session").sort_values("bg_row")
+    tiles = []
+    for _, r in sessions.iterrows():
+        img = cv2.resize(np.asarray(cache.backgrounds[int(r["bg_row"])]), (220, 180), interpolation=cv2.INTER_AREA)
+        band = np.full((22, 220, 3), 255, np.uint8)
+        cv2.putText(band, f"{r['session']} {r['label_name']} {r['block']}", (4, 15),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.42, (25, 25, 25), 1, cv2.LINE_AA)
+        tiles.append(np.pad(np.vstack([img, band]), ((3, 3), (3, 3), (0, 0)), constant_values=255))
+    while len(tiles) % cols:
+        tiles.append(np.full_like(tiles[0], 255))
+    sheet = np.vstack([np.hstack(tiles[i:i + cols]) for i in range(0, len(tiles), cols)])
+    if path:
+        cv2.imwrite(str(path), cv2.cvtColor(sheet, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    return sheet

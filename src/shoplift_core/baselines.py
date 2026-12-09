@@ -62,13 +62,18 @@ def shortcut_baselines(clips: pd.DataFrame, features: dict, splits: dict, seed: 
     Fold metrics are averaged over the 5 test folds; roc_auc_std is their spread.
     `features` is the dict returned by audit_clips, rows aligned with `clips`.
     """
+    return evaluate_features(clips, _features(clips, features), splits, seed)
+
+
+def evaluate_features(clips: pd.DataFrame, feature_models: dict, splits: dict, seed: int = 0) -> pd.DataFrame:
+    """Score {name: (X, model_factory)} under random folds, the frozen grouped folds and the stress test."""
     clips = clips.reset_index(drop=True)
     y = clips["label"].to_numpy()
     stress = clips["rel_path"].isin(set(splits["stress_test"])).to_numpy()
     fold_of = clips["rel_path"].map(splits["folds"][str(seed)]).to_numpy()
     dev = ~stress
     rows = []
-    for name, (X, factory) in _features(clips, features).items():
+    for name, (X, factory) in feature_models.items():
         usable = ~np.isnan(X).any(axis=1)
 
         idx = np.where(dev & usable)[0]
@@ -96,3 +101,28 @@ def shortcut_baselines(clips: pd.DataFrame, features: dict, splits: dict, seed: 
     for col in ("accuracy", "balanced_accuracy", "roc_auc", "roc_auc_std"):
         out[col] = out[col].astype(float).round(3)
     return out
+
+
+def empty_shop_model():
+    """The model of the empty-shop baseline, for other background features."""
+    return make_pipeline(StandardScaler(), PCA(20, random_state=0), LogisticRegression(C=0.1, max_iter=3000))
+
+
+def tube_background_features(cache, rel_paths, size: int = 32) -> np.ndarray:
+    """What the empty shop looks like inside each clip's tube: the session background
+    cropped at every tube box, averaged over the clip, grey, size x size.
+
+    Compared with the whole-frame empty-shop baseline it measures how much of the
+    shop-layout shortcut is still visible to a model that only sees the tube.
+    """
+    import cv2
+
+    from .data.tubes import crop_square
+
+    rows = []
+    idx = cache.index.set_index("rel_path")
+    for rel in rel_paths:
+        bg = cv2.cvtColor(cache.background(idx.at[rel, "session"]), cv2.COLOR_RGB2GRAY)
+        boxes = cache.boxes(rel, np.arange(cache.n_frames(rel)))
+        rows.append(np.mean([crop_square(bg, b, size).astype(np.float32) for b in boxes], axis=0).ravel())
+    return np.stack(rows)

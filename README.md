@@ -7,8 +7,8 @@ The data is the *Shop DataSet*: 855 MP4 files from one fixed camera in one shop,
 ## Status
 
 - [x] **Phase 1 – Setup**: repository, data index, video reader, GPU smoke test (passed on Kaggle: 2× T4, PyTorch 2.11, CUDA 13.0)
-- [ ] **Phase 2 – Data audit**: exact copies, clock OCR, sessions and time blocks, locked stress test, frozen folds, shortcut baselines (notebook ready, run it on Kaggle)
-- [ ] Phase 3 – Pipeline: person crops, sampling, augmentation, cache
+- [x] **Phase 2 – Data audit**: exact copies, clock OCR, sessions and time blocks, locked stress test, frozen folds, shortcut baselines
+- [ ] **Phase 3 – Person tubes and clip cache**: session backgrounds, person tubes, 5 fps cache, sampling, augmentation (notebook ready, run it on Kaggle)
 - [ ] Phase 4 – Track A: R(2+1)D 3D CNN, CNN + BiGRU, video transformer (from scratch)
 - [ ] Phase 5 – Track B: person tubes, pretrained video encoder, pose stream, fusion
 - [ ] Phase 6 – Final test on the locked stress test
@@ -33,6 +33,13 @@ The notebook finds the dataset by itself under `/kaggle/input`, whatever the dat
 4. **Run All** (about 5 minutes). It passes when the last cell prints `Phase 2 checks passed`.
 5. If a clock cannot be read, the notebook shows the crops and prints the clips to add to `MANUAL_CLOCK` in its first cell; then run again from section 7.
 6. Download `phase2_outputs.zip` from the Output panel, unzip it into this folder (it adds `data/clips.csv`, `data/sessions.csv`, `data/splits.json` and `reports/phase2/`), commit and push. `data/splits.json` is then frozen.
+
+## Phase 3 on Kaggle
+
+1. Push the latest code (including `data/clips.csv` and `data/splits.json`).
+2. Import `notebooks/02_phase3_cache.ipynb`. Settings: **Accelerator = None**, **Internet = On**, **Add Input** → the Shop DataSet.
+3. **Save Version → Save & Run All (Commit)**, about 10–15 minutes. The log must end with `Phase 3 checks passed`.
+4. From the version's Output tab download `phase3_reports.zip`, unzip it here (adds `reports/phase3/`), commit and push. The cache (~4 GB) stays on Kaggle; Phase 4 attaches this notebook's output.
 
 ## Local setup (light)
 
@@ -65,12 +72,13 @@ set SHOPLIFT_DATA_ROOT=E:\Cellula Technologies\P3\Shop DataSet      # Windows (c
 shoplifting/
 ├── configs/              one YAML per experiment (from Phase 3)
 ├── data/                 clips.csv, splits.json (videos stay outside git)
-├── notebooks/            00_phase1_setup, 01_phase2_data_audit, then one per phase
+├── notebooks/            00_phase1_setup, 01_phase2_data_audit, 02_phase3_cache, then one per phase
 ├── reports/              results and environment locks, per phase
 ├── requirements/         train.txt (Kaggle), web.txt (Django, Phase 7)
 ├── src/shoplift_core/    shared by training and the Django worker
 │   ├── paths.py          find the dataset on Kaggle or locally
-│   ├── data/             index, video, audit (clock OCR), sessions, splits, dataset
+│   ├── data/             index, video, audit (clock OCR), sessions, splits,
+│   │                     tubes, cache, sampling, augment, cache_dataset (PyTorch)
 │   ├── baselines.py      shortcut baselines (Phase 2, then beside every result)
 │   ├── viz.py            audit figures
 │   ├── models/           smoke3d.py now; Track A models in Phase 4

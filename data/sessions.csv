@@ -1,0 +1,40 @@
+session,label_name,block,start,end,n_clips,families,example_clip
+S01,normal,B1,08:50:39,09:00:26,16,shop_lifter_n,non shop lifters/shop_lifter_n_8.mp4
+S02,normal,B1,09:00:34,09:10:32,21,shop_lifter_n,non shop lifters/shop_lifter_n_26.mp4
+S03,normal,B1,09:10:38,09:19:31,23,"shop_lifter_n, videppppsss",non shop lifters/shop_lifter_n_48.mp4
+S04,normal,B1,09:21:29,09:31:07,25,videppppsss,non shop lifters/videppppsss_17.mp4
+S05,normal,B1,09:31:37,09:33:00,5,videppppsss,non shop lifters/videppppsss_32.mp4
+S06,normal,B1,09:36:07,09:46:07,28,videppppsss,non shop lifters/videppppsss_49.mp4
+S07,normal,B1,09:46:14,09:56:02,19,videppppsss,non shop lifters/videppppsss_72.mp4
+S08,normal,B1,09:56:07,10:06:03,18,"shop_lifter_n, videppppsss",non shop lifters/shop_lifter_n_123.mp4
+S09,normal,B1,10:06:18,10:12:46,16,shop_lifter_n,non shop lifters/shop_lifter_n_140.mp4
+S10,normal,B1,10:17:14,10:21:23,9,shop_lifter_n,non shop lifters/shop_lifter_n_152.mp4
+S11,shoplifting,B2,10:48:30,10:58:07,17,shop_lifter,shop lifters/shop_lifter_100.mp4
+S12,shoplifting,B2,10:58:17,11:00:05,3,shop_lifter,shop lifters/shop_lifter_90.mp4
+S13,shoplifting,B2,11:17:05,11:26:25,13,shop_lifter,shop lifters/shop_lifter_111.mp4
+S14,shoplifting,B2,11:26:50,11:34:54,11,shop_lifter,shop lifters/shop_lifter_123.mp4
+S15,normal,B3,12:00:06,12:06:15,12,shop_lifter_n,non shop lifters/shop_lifter_n_178.mp4
+S16,normal,B3,12:09:34,12:14:53,8,shop_lifter_n,non shop lifters/shop_lifter_n_188.mp4
+S17,normal,B3,12:30:07,12:40:02,19,shop_lifter_n,non shop lifters/shop_lifter_n_201.mp4
+S18,normal,B3,12:40:14,12:44:33,10,"shop_lifter_n, videossssstttsss",non shop lifters/shop_lifter_n_216.mp4
+S19,normal,B3,12:48:31,12:58:24,20,"shop_lifter_n, videossssstttsss",non shop lifters/shop_lifter_n_160.mp4
+S20,normal,B3,12:59:12,13:08:58,18,shop_lifter_n,non shop lifters/shop_lifter_n_62.mp4
+S21,normal,B3,13:09:18,13:17:44,11,shop_lifter_n,non shop lifters/shop_lifter_n_76.mp4
+S22,normal,B3,13:19:17,13:21:24,10,shop_lifter_n,non shop lifters/shop_lifter_n_84.mp4
+S23,shoplifting,B4,13:27:50,13:37:49,19,videppppsss,shop lifters/videppppsss_9.mp4
+S24,shoplifting,B4,13:38:00,13:47:22,15,videppppsss,shop lifters/videppppsss_26.mp4
+S25,shoplifting,B4,13:48:03,13:57:45,17,videppppsss,shop lifters/videppppsss_42.mp4
+S26,shoplifting,B4,13:57:55,14:07:32,19,"shop_lifter, videppppsss",shop lifters/shop_lifter_5.mp4
+S27,shoplifting,B4,14:08:27,14:18:22,13,shop_lifter,shop lifters/shop_lifter_20.mp4
+S28,shoplifting,B4,14:18:40,14:28:22,15,shop_lifter,shop lifters/shop_lifter_34.mp4
+S29,shoplifting,B4,14:28:44,14:37:45,16,shop_lifter,shop lifters/shop_lifter_50.mp4
+S30,shoplifting,B4,14:38:55,14:48:22,21,shop_lifter,shop lifters/shop_lifter_68.mp4
+S31,shoplifting,B4,14:51:41,15:01:30,28,"shop_lifter, videmmmmmmsss, videyyyyyyyyyss",shop lifters/videmmmmmmsss_93.mp4
+S32,shoplifting,B4,15:01:58,15:11:51,26,videyyyyyyyyyss,shop lifters/videyyyyyyyyyss_17.mp4
+S33,shoplifting,B4,15:12:05,15:20:25,18,videyyyyyyyyyss,shop lifters/videyyyyyyyyyss_39.mp4
+S34,shoplifting,B4,15:23:07,15:25:55,8,videyyyyyyyyyss,shop lifters/videyyyyyyyyyss_52.mp4
+S35,normal,B5,15:31:04,15:40:51,21,shop_lifter_n,non shop lifters/shop_lifter_n_102.mp4
+S36,normal,B5,15:40:55,15:42:07,4,shop_lifter_n,non shop lifters/shop_lifter_n_115.mp4
+S37,shoplifting,B6,15:44:22,15:54:22,22,videyyyyyyzzzzzyyyss,shop lifters/videyyyyyyzzzzzyyyss_11.mp4
+S38,shoplifting,B6,15:54:32,16:04:32,22,"videyyyyyynnnnnnzzzzzyyyss, videyyyyyyyyyss, videyyyyyyzzzzzyyyss",shop lifters/videyyyyyyyyyss_64.mp4
+S39,shoplifting,B6,16:04:46,16:12:49,21,videyyyyyynnnnnnzzzzzyyyss,shop lifters/videyyyyyynnnnnnzzzzzyyyss_19.mp4

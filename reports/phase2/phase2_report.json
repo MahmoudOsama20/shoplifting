@@ -1,0 +1,448 @@
+{
+  "phase": 2,
+  "commit": "c371b7c",
+  "data_root": "/kaggle/input/datasets/mahmoudosamahassan/shop-dataset/Shop DataSet",
+  "files": 855,
+  "duplicates": {
+    "identical_groups": 218,
+    "flagged_copies": 218,
+    "flagged_copies_identical": true,
+    "unflagged_identical": 0,
+    "cross_class_identical": 0
+  },
+  "dropped": [],
+  "unique_clips": 637,
+  "by_class": {
+    "shoplifting": 324,
+    "normal": 313
+  },
+  "video": {
+    "resolution": {
+      "704x576": 637
+    },
+    "fps": {
+      "25.0": 448,
+      "24.75": 103,
+      "24.83": 86
+    },
+    "codec_by_class": {
+      "normal": {
+        "h264": 95,
+        "mpeg4": 218
+      },
+      "shoplifting": {
+        "h264": 195,
+        "mpeg4": 129
+      }
+    },
+    "frames": {
+      "min": 75.0,
+      "50%": 323.0,
+      "max": 1850.0
+    },
+    "header_vs_decoded_mismatch": 0
+  },
+  "clock": {
+    "sources": {
+      "both": 637
+    },
+    "manual": 0,
+    "suspicious": [],
+    "first_start": "08:50:39",
+    "last_end": "16:12:49"
+  },
+  "sessions": {
+    "count": 39,
+    "clips_min": 3,
+    "clips_median": 17.0,
+    "clips_max": 28
+  },
+  "blocks": [
+    {
+      "block": "B1",
+      "label_name": "normal",
+      "start": "08:50:39",
+      "end": "10:21:23",
+      "n_clips": 180,
+      "n_sessions": 10,
+      "between_other_class": false,
+      "stress_test": false
+    },
+    {
+      "block": "B2",
+      "label_name": "shoplifting",
+      "start": "10:48:30",
+      "end": "11:34:54",
+      "n_clips": 44,
+      "n_sessions": 4,
+      "between_other_class": true,
+      "stress_test": true
+    },
+    {
+      "block": "B3",
+      "label_name": "normal",
+      "start": "12:00:06",
+      "end": "13:21:24",
+      "n_clips": 108,
+      "n_sessions": 8,
+      "between_other_class": true,
+      "stress_test": true
+    },
+    {
+      "block": "B4",
+      "label_name": "shoplifting",
+      "start": "13:27:50",
+      "end": "15:25:55",
+      "n_clips": 215,
+      "n_sessions": 12,
+      "between_other_class": true,
+      "stress_test": false
+    },
+    {
+      "block": "B5",
+      "label_name": "normal",
+      "start": "15:31:04",
+      "end": "15:42:07",
+      "n_clips": 25,
+      "n_sessions": 2,
+      "between_other_class": true,
+      "stress_test": false
+    },
+    {
+      "block": "B6",
+      "label_name": "shoplifting",
+      "start": "15:44:22",
+      "end": "16:12:49",
+      "n_clips": 65,
+      "n_sessions": 3,
+      "between_other_class": false,
+      "stress_test": false
+    }
+  ],
+  "overlaps": {
+    "pairs": 10,
+    "cross_class": 0
+  },
+  "stress_test": {
+    "blocks": [
+      "B2",
+      "B3"
+    ],
+    "clips": 152,
+    "by_class": {
+      "normal": 108,
+      "shoplifting": 44
+    },
+    "fraction": 0.239
+  },
+  "folds": {
+    "0": [
+      {
+        "fold": 0,
+        "clips": 116,
+        "normal": 19,
+        "shoplifting": 97,
+        "groups": 6
+      },
+      {
+        "fold": 1,
+        "clips": 79,
+        "normal": 48,
+        "shoplifting": 31,
+        "groups": 5
+      },
+      {
+        "fold": 2,
+        "clips": 83,
+        "normal": 53,
+        "shoplifting": 30,
+        "groups": 5
+      },
+      {
+        "fold": 3,
+        "clips": 118,
+        "normal": 30,
+        "shoplifting": 88,
+        "groups": 6
+      },
+      {
+        "fold": 4,
+        "clips": 89,
+        "normal": 55,
+        "shoplifting": 34,
+        "groups": 5
+      },
+      {
+        "fold": "stress test",
+        "clips": 152,
+        "normal": 108,
+        "shoplifting": 44,
+        "groups": 12
+      }
+    ],
+    "1": [
+      {
+        "fold": 0,
+        "clips": 97,
+        "normal": 46,
+        "shoplifting": 51,
+        "groups": 6
+      },
+      {
+        "fold": 1,
+        "clips": 91,
+        "normal": 40,
+        "shoplifting": 51,
+        "groups": 5
+      },
+      {
+        "fold": 2,
+        "clips": 82,
+        "normal": 29,
+        "shoplifting": 53,
+        "groups": 5
+      },
+      {
+        "fold": 3,
+        "clips": 114,
+        "normal": 53,
+        "shoplifting": 61,
+        "groups": 6
+      },
+      {
+        "fold": 4,
+        "clips": 101,
+        "normal": 37,
+        "shoplifting": 64,
+        "groups": 5
+      },
+      {
+        "fold": "stress test",
+        "clips": 152,
+        "normal": 108,
+        "shoplifting": 44,
+        "groups": 12
+      }
+    ],
+    "2": [
+      {
+        "fold": 0,
+        "clips": 142,
+        "normal": 49,
+        "shoplifting": 93,
+        "groups": 6
+      },
+      {
+        "fold": 1,
+        "clips": 91,
+        "normal": 44,
+        "shoplifting": 47,
+        "groups": 5
+      },
+      {
+        "fold": 2,
+        "clips": 75,
+        "normal": 32,
+        "shoplifting": 43,
+        "groups": 5
+      },
+      {
+        "fold": 3,
+        "clips": 99,
+        "normal": 43,
+        "shoplifting": 56,
+        "groups": 6
+      },
+      {
+        "fold": 4,
+        "clips": 78,
+        "normal": 37,
+        "shoplifting": 41,
+        "groups": 5
+      },
+      {
+        "fold": "stress test",
+        "clips": 152,
+        "normal": 108,
+        "shoplifting": 44,
+        "groups": 12
+      }
+    ]
+  },
+  "baselines": [
+    {
+      "baseline": "Time of day from the clock (3-NN)",
+      "protocol": "random 5-fold",
+      "n": 485,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "roc_auc_std": 0.0
+    },
+    {
+      "baseline": "Time of day from the clock (3-NN)",
+      "protocol": "grouped 5-fold",
+      "n": 485,
+      "accuracy": 0.912,
+      "balanced_accuracy": 0.936,
+      "roc_auc": 0.936,
+      "roc_auc_std": 0.092
+    },
+    {
+      "baseline": "Time of day from the clock (3-NN)",
+      "protocol": "stress test",
+      "n": 152,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "roc_auc": 0.0,
+      "roc_auc_std": NaN
+    },
+    {
+      "baseline": "Empty shop, clock masked (PCA 20 + logistic regression)",
+      "protocol": "random 5-fold",
+      "n": 485,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "roc_auc_std": 0.0
+    },
+    {
+      "baseline": "Empty shop, clock masked (PCA 20 + logistic regression)",
+      "protocol": "grouped 5-fold",
+      "n": 485,
+      "accuracy": 0.909,
+      "balanced_accuracy": 0.934,
+      "roc_auc": 0.906,
+      "roc_auc_std": 0.188
+    },
+    {
+      "baseline": "Empty shop, clock masked (PCA 20 + logistic regression)",
+      "protocol": "stress test",
+      "n": 152,
+      "accuracy": 0.579,
+      "balanced_accuracy": 0.414,
+      "roc_auc": 0.131,
+      "roc_auc_std": NaN
+    },
+    {
+      "baseline": "Person colours only (HSV histogram + logistic regression)",
+      "protocol": "random 5-fold",
+      "n": 485,
+      "accuracy": 0.831,
+      "balanced_accuracy": 0.824,
+      "roc_auc": 0.898,
+      "roc_auc_std": 0.042
+    },
+    {
+      "baseline": "Person colours only (HSV histogram + logistic regression)",
+      "protocol": "grouped 5-fold",
+      "n": 485,
+      "accuracy": 0.616,
+      "balanced_accuracy": 0.641,
+      "roc_auc": 0.738,
+      "roc_auc_std": 0.124
+    },
+    {
+      "baseline": "Person colours only (HSV histogram + logistic regression)",
+      "protocol": "stress test",
+      "n": 152,
+      "accuracy": 0.237,
+      "balanced_accuracy": 0.207,
+      "roc_auc": 0.144,
+      "roc_auc_std": NaN
+    },
+    {
+      "baseline": "Clip duration (depth-3 tree)",
+      "protocol": "random 5-fold",
+      "n": 485,
+      "accuracy": 0.67,
+      "balanced_accuracy": 0.66,
+      "roc_auc": 0.715,
+      "roc_auc_std": 0.045
+    },
+    {
+      "baseline": "Clip duration (depth-3 tree)",
+      "protocol": "grouped 5-fold",
+      "n": 485,
+      "accuracy": 0.572,
+      "balanced_accuracy": 0.583,
+      "roc_auc": 0.595,
+      "roc_auc_std": 0.142
+    },
+    {
+      "baseline": "Clip duration (depth-3 tree)",
+      "protocol": "stress test",
+      "n": 152,
+      "accuracy": 0.461,
+      "balanced_accuracy": 0.324,
+      "roc_auc": 0.351,
+      "roc_auc_std": NaN
+    },
+    {
+      "baseline": "Codec family, MPEG-4 vs H.264",
+      "protocol": "random 5-fold",
+      "n": 485,
+      "accuracy": 0.647,
+      "balanced_accuracy": 0.638,
+      "roc_auc": 0.638,
+      "roc_auc_std": 0.009
+    },
+    {
+      "baseline": "Codec family, MPEG-4 vs H.264",
+      "protocol": "grouped 5-fold",
+      "n": 485,
+      "accuracy": 0.571,
+      "balanced_accuracy": 0.496,
+      "roc_auc": 0.544,
+      "roc_auc_std": 0.159
+    },
+    {
+      "baseline": "Codec family, MPEG-4 vs H.264",
+      "protocol": "stress test",
+      "n": 152,
+      "accuracy": 0.651,
+      "balanced_accuracy": 0.458,
+      "roc_auc": 0.458,
+      "roc_auc_std": NaN
+    },
+    {
+      "baseline": "Majority class",
+      "protocol": "random 5-fold",
+      "n": 485,
+      "accuracy": 0.577,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "roc_auc_std": 0.0
+    },
+    {
+      "baseline": "Majority class",
+      "protocol": "grouped 5-fold",
+      "n": 485,
+      "accuracy": 0.409,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "roc_auc_std": 0.0
+    },
+    {
+      "baseline": "Majority class",
+      "protocol": "stress test",
+      "n": 152,
+      "accuracy": 0.289,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "roc_auc_std": NaN
+    }
+  ],
+  "checks": {
+    "flagged copies are byte-identical to their originals": true,
+    "every clip decoded": true,
+    "every clip has a clock time": true,
+    "no conflicting clock readings": true,
+    "the stress test holds both classes": true,
+    "every stress block sits between blocks of the other class": true,
+    "the stress test is 8-25% of the clips": true,
+    "every development fold holds both classes (all seeds)": true,
+    "splits.json matches the committed copy, if there is one": true
+  },
+  "notes": []
+}

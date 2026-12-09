@@ -1,0 +1,19 @@
+baseline,protocol,n,accuracy,balanced_accuracy,roc_auc,roc_auc_std
+Time of day from the clock (3-NN),random 5-fold,485,1.0,1.0,1.0,0.0
+Time of day from the clock (3-NN),grouped 5-fold,485,0.912,0.936,0.936,0.092
+Time of day from the clock (3-NN),stress test,152,0.0,0.0,0.0,
+"Empty shop, clock masked (PCA 20 + logistic regression)",random 5-fold,485,1.0,1.0,1.0,0.0
+"Empty shop, clock masked (PCA 20 + logistic regression)",grouped 5-fold,485,0.909,0.934,0.906,0.188
+"Empty shop, clock masked (PCA 20 + logistic regression)",stress test,152,0.579,0.414,0.131,
+Person colours only (HSV histogram + logistic regression),random 5-fold,485,0.831,0.824,0.898,0.042
+Person colours only (HSV histogram + logistic regression),grouped 5-fold,485,0.616,0.641,0.738,0.124
+Person colours only (HSV histogram + logistic regression),stress test,152,0.237,0.207,0.144,
+Clip duration (depth-3 tree),random 5-fold,485,0.67,0.66,0.715,0.045
+Clip duration (depth-3 tree),grouped 5-fold,485,0.572,0.583,0.595,0.142
+Clip duration (depth-3 tree),stress test,152,0.461,0.324,0.351,
+"Codec family, MPEG-4 vs H.264",random 5-fold,485,0.647,0.638,0.638,0.009
+"Codec family, MPEG-4 vs H.264",grouped 5-fold,485,0.571,0.496,0.544,0.159
+"Codec family, MPEG-4 vs H.264",stress test,152,0.651,0.458,0.458,
+Majority class,random 5-fold,485,0.577,0.5,0.5,0.0
+Majority class,grouped 5-fold,485,0.409,0.5,0.5,0.0
+Majority class,stress test,152,0.289,0.5,0.5,

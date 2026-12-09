@@ -1,0 +1,7 @@
+block,label_name,start_s,end_s,n_clips,n_sessions,start,end,between_other_class,stress_test
+B1,normal,31839.0,37283.0,180,10,08:50:39,10:21:23,False,False
+B2,shoplifting,38910.0,41694.0,44,4,10:48:30,11:34:54,True,True
+B3,normal,43206.0,48084.0,108,8,12:00:06,13:21:24,True,True
+B4,shoplifting,48470.0,55555.0,215,12,13:27:50,15:25:55,True,False
+B5,normal,55864.0,56527.0,25,2,15:31:04,15:42:07,True,False
+B6,shoplifting,56662.0,58369.0,65,3,15:44:22,16:12:49,False,False
