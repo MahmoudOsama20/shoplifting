@@ -7,6 +7,7 @@ import torch
 from torch.utils.data import Dataset
 
 from .augment import ClipAugment, background_swap, eval_transform
+from .tubes import crop_square
 from .cache import ClipCache
 from .sampling import MAX_SPAN, EVAL_STRIDE, eval_spans, train_indices
 
@@ -19,12 +20,16 @@ class CachedClipDataset(Dataset):
     train=False: one item per evaluation span (eval_spans), no augmentation;
                  average the logits per clip_number for the clip score.
     view: 'tube' (person tube, 128 px stored) or 'context' (whole frame, 136x112).
+    probe (evaluation only, tube view): 'none'; 'background' = the empty shop seen
+    through the same tube windows, no person (a model that ignores the shop should
+    score ROC-AUC near 0.5); 'swap' = the person kept, the shop replaced by an
+    other-class session (a model that ignores the shop keeps its ROC-AUC).
     """
 
     def __init__(self, cache: ClipCache | str, rel_paths, train: bool = False, view: str = "tube",
                  t: int = 16, size: tuple[int, int] | None = None, augment: ClipAugment | None = None,
                  bg_swap_p: float = 0.5, max_span: int = MAX_SPAN, eval_stride: int = EVAL_STRIDE,
-                 mean=None, std=None):
+                 mean=None, std=None, probe: str = "none"):
         self.cache = cache if isinstance(cache, ClipCache) else ClipCache(cache)
         self.rel_paths = list(rel_paths)
         self.train, self.view, self.t = train, view, t
@@ -32,6 +37,9 @@ class CachedClipDataset(Dataset):
         self.augment = augment if augment is not None else ClipAugment(size=self.size)
         self.bg_swap_p = bg_swap_p if view == "tube" else 0.0
         self.max_span = max_span
+        if probe not in ("none", "background", "swap") or (probe != "none" and (train or view != "tube")):
+            raise ValueError("probe 'background' or 'swap' needs train=False and view='tube'")
+        self.probe = probe
         idx = self.cache.index.set_index("rel_path")
         self.labels = np.array([idx.at[r, "label"] for r in self.rel_paths], np.float32)
         self.sessions = [idx.at[r, "session"] for r in self.rel_paths]
@@ -65,7 +73,18 @@ class CachedClipDataset(Dataset):
                 frames = background_swap(frames, self.cache.masks(rel, idx), donor, self.cache.boxes(rel, idx))
             frames = self.augment(frames, rng)
         else:
-            frames = eval_transform(self.cache.frames(rel, span, self.view), self.size)
+            frames = self.cache.frames(rel, span, self.view)
+            if self.probe != "none":
+                donors = self.donors[float(self.labels[i])] or sorted(set(self.sessions))
+                own = self.sessions[i]
+                boxes = self.cache.boxes(rel, span)
+                if self.probe == "background":
+                    bg = self.cache.background(own)
+                    frames = np.stack([crop_square(bg, b, frames.shape[1]) for b in boxes])
+                else:
+                    donor = self.cache.background(donors[i % len(donors)])
+                    frames = background_swap(frames, self.cache.masks(rel, span), donor, boxes)
+            frames = eval_transform(frames, self.size)
         x = torch.from_numpy(np.ascontiguousarray(frames)).permute(3, 0, 1, 2).float().div_(255.0)
         x = (x - self.mean) / self.std
         return x, torch.tensor(self.labels[i]), i

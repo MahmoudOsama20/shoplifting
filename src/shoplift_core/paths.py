@@ -59,3 +59,29 @@ def find_data_root(search_roots: Iterable[str | Path] | None = None, max_depth: 
         f"Searched: {searched}. On Kaggle, add the dataset as an input; "
         "elsewhere, set SHOPLIFT_DATA_ROOT to the folder that holds the two class folders."
     )
+
+
+def find_cache_dir(search_roots=("/kaggle/input", "/kaggle/working"), max_depth: int = 6) -> Path:
+    """The Phase 3 clip cache: a folder holding meta.json and tube.npy.
+
+    SHOPLIFT_CACHE_DIR wins; otherwise the attached notebook output is searched.
+    """
+    env = os.environ.get("SHOPLIFT_CACHE_DIR")
+    if env:
+        return Path(env)
+    for root in search_roots:
+        root = Path(root)
+        if not root.exists():
+            continue
+        frontier = [(root, 0)]
+        while frontier:
+            d, depth = frontier.pop(0)
+            if (d / "meta.json").exists() and (d / "tube.npy").exists():
+                return d
+            if depth < max_depth:
+                try:
+                    frontier += [(c, depth + 1) for c in sorted(d.iterdir()) if c.is_dir()]
+                except OSError:
+                    pass
+    raise FileNotFoundError("No Phase 3 cache found. Add Input -> Notebook Output Files -> your Phase 3 notebook "
+                            "(the saved version), or set SHOPLIFT_CACHE_DIR.")

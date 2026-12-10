@@ -267,3 +267,59 @@ def background_sheet(cache, path: str | Path | None = None, cols: int = 6) -> np
     if path:
         cv2.imwrite(str(path), cv2.cvtColor(sheet, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
     return sheet
+
+
+MODEL_COLORS = {"r2plus1d": "#257de0", "cnn_rnn": "#f47230", "transformer": "#00b894"}
+MODEL_NAMES = {"r2plus1d": "R(2+1)D 3D CNN", "cnn_rnn": "CNN + BiGRU", "transformer": "Video transformer"}
+
+
+def plot_fold_auc(results: pd.DataFrame, baselines: dict, path: str | Path | None = None):
+    """Test-fold ROC-AUC of every run (dots) and the mean (bar), one row per model and view;
+    shortcut baselines on the same grouped folds as dashed reference lines."""
+    import matplotlib.pyplot as plt
+
+    rows = results.groupby(["model", "view"], sort=False)
+    labels = [f"{MODEL_NAMES.get(m, m)} · {v}" for (m, v), _ in rows]
+    fig, ax = plt.subplots(figsize=(9, 0.7 * len(labels) + 1.6))
+    for i, ((m, v), g) in enumerate(rows):
+        color = MODEL_COLORS.get(m, "#666666")
+        y = len(labels) - 1 - i
+        ax.plot([g["roc_auc"].mean()] * 2, [y - 0.28, y + 0.28], color=color, linewidth=3)
+        jitter = (np.arange(len(g)) - (len(g) - 1) / 2) * 0.06
+        ax.scatter(g["roc_auc"], y + jitter, s=26, color=color, alpha=0.75 if v == "tube" else 0.35,
+                   edgecolors="white", linewidths=0.8, zorder=3)
+        ax.text(1.005, y, f"{g['roc_auc'].mean():.3f}", va="center", fontsize=9, color=INK)
+    for name, value in baselines.items():
+        ax.axvline(value, color=QUIET, linestyle=(0, (3, 3)), linewidth=1)
+        ax.text(value, len(labels) - 0.4, name, rotation=90, va="top", ha="right", fontsize=8, color=QUIET)
+    ax.axvline(0.5, color=AXIS, linewidth=1)
+    ax.set_yticks(range(len(labels)), labels[::-1])
+    ax.set_xlim(0.3, 1.0)
+    ax.set_xlabel("ROC-AUC on the test fold (grouped by session)", color=QUIET)
+    ax.set_title("Track A models next to the shortcut baselines", loc="left", fontsize=12, color=INK)
+    _style(ax)
+    fig.tight_layout()
+    if path:
+        fig.savefig(path, dpi=150)
+    return fig
+
+
+def plot_histories(histories: dict, path: str | Path | None = None):
+    """Validation ROC-AUC over epochs: one panel per model, one line per fold."""
+    import matplotlib.pyplot as plt
+
+    models = list(histories)
+    fig, axes = plt.subplots(1, len(models), figsize=(4.2 * len(models), 3.2), sharey=True, squeeze=False)
+    for ax, m in zip(axes[0], models):
+        for h in histories[m]:
+            h = h.dropna(subset=["val_auc"])
+            ax.plot(h["epoch"], h["val_auc"], color=MODEL_COLORS.get(m.split(" ")[0], "#666666"), alpha=0.6, linewidth=1.5)
+        ax.set_title(m, loc="left", fontsize=10, color=INK)
+        ax.set_xlabel("epoch", color=QUIET)
+        _style(ax)
+        ax.grid(axis="y", color=GRID, linewidth=0.8)
+    axes[0][0].set_ylabel("validation ROC-AUC", color=QUIET)
+    fig.tight_layout()
+    if path:
+        fig.savefig(path, dpi=150)
+    return fig
