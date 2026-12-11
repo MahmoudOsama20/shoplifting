@@ -12,6 +12,10 @@ from .cache import ClipCache
 from .sampling import MAX_SPAN, EVAL_STRIDE, eval_spans, train_indices
 
 
+PERSON_ONLY = ("mask", "gray", "silhouette")     # backgrounds that keep the person alone
+BACKGROUNDS = ("swap", "relocate") + PERSON_ONLY
+
+
 class CachedClipDataset(Dataset):
     """Items are (x, y, clip_number): x float32 (C, T, H, W) normalised, y float 0/1.
 
@@ -29,6 +33,10 @@ class CachedClipDataset(Dataset):
                  about the label;
       'mask'     train and test: only the moving pixels (grown and feathered) are kept,
                  everything else is flat grey: no shop, no location.
+      'gray'     as 'mask', then converted to grayscale: no shop and no clothing colour
+                 (Phase 4c: does the model read colours or movement?).
+      'silhouette' only the shape of the moving pixels, white on flat grey: no shop, no
+                 colours, no texture, no face; nothing but shape and motion (Phase 4c).
     probe (evaluation only, tube view): 'none'; 'background' = the empty shop seen
     through the same tube windows, no person (a model that ignores the shop should
     score ROC-AUC near 0.5); 'swap' = the person kept, the shop replaced by an
@@ -49,9 +57,9 @@ class CachedClipDataset(Dataset):
         if probe not in ("none", "background", "swap") or (probe != "none" and (train or view != "tube")):
             raise ValueError("probe 'background' or 'swap' needs train=False and view='tube'")
         self.probe = probe
-        if background not in ("swap", "relocate", "mask") or (background != "swap" and view != "tube"):
-            raise ValueError("background must be 'swap', 'relocate' or 'mask' ('relocate'/'mask' need view='tube')")
-        if background == "mask" and probe != "none":
+        if background not in BACKGROUNDS or (background != "swap" and view != "tube"):
+            raise ValueError(f"background must be one of {BACKGROUNDS} (all but 'swap' need view='tube')")
+        if background in PERSON_ONLY and probe != "none":
             raise ValueError("the probes make no sense with background='mask' (there is no background)")
         self.background = background
         idx = self.cache.index.set_index("rel_path")
@@ -72,8 +80,17 @@ class CachedClipDataset(Dataset):
         self.grey = np.clip(np.round(np.asarray(mean) * 255), 0, 255).astype(np.uint8)   # becomes 0 after normalising
 
     def _mask_out(self, frames, masks):
+        """Person only: 'mask' and 'gray' keep the moving pixels, 'silhouette' only their shape."""
         a = soft_mask(masks)[..., None]
-        return (a * frames.astype(np.float32) + (1 - a) * self.grey.astype(np.float32)).round().astype(np.uint8)
+        fg = np.float32(255.0) if self.background == "silhouette" else frames.astype(np.float32)
+        return (a * fg + (1 - a) * self.grey.astype(np.float32)).round().astype(np.uint8)
+
+    def _finish(self, frames):
+        """'gray': drop colour after augmentation, so colour jitter cannot bring it back."""
+        if self.background == "gray":
+            g = frames.astype(np.float32).mean(axis=3, keepdims=True).round().astype(np.uint8)
+            frames = np.repeat(g, 3, axis=3)
+        return frames
 
     def __len__(self) -> int:
         return len(self.items)
@@ -86,7 +103,7 @@ class CachedClipDataset(Dataset):
             rng = np.random.default_rng(int(torch.randint(0, 2**31 - 1, (1,)).item()))
             idx = train_indices(self.cache.n_frames(rel), self.t, rng, self.max_span)
             frames = self.cache.frames(rel, idx, self.view)
-            if self.background == "mask":
+            if self.background in PERSON_ONLY:
                 frames = self._mask_out(frames, self.cache.masks(rel, idx))
             elif self.background == "relocate":
                 if rng.random() < self.bg_swap_p:
@@ -113,9 +130,10 @@ class CachedClipDataset(Dataset):
                 else:
                     donor = self.cache.background(donors[i % len(donors)])
                     frames = background_swap(frames, self.cache.masks(rel, span), donor, boxes)
-            if self.background == "mask":
+            if self.background in PERSON_ONLY:
                 frames = self._mask_out(frames, self.cache.masks(rel, span))
             frames = eval_transform(frames, self.size)
+        frames = self._finish(frames)
         x = torch.from_numpy(np.ascontiguousarray(frames)).permute(3, 0, 1, 2).float().div_(255.0)
         x = (x - self.mean) / self.std
         return x, torch.tensor(self.labels[i]), i

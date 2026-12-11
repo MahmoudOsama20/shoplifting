@@ -19,3 +19,21 @@ def test_summarize_runs():
                        "balanced_accuracy": [0.7, 0.8, 0.6], "f1": [0.7, 0.8, 0.6]})
     s = summarize_runs(df)
     assert list(s["runs"]) == [2, 1] and s.loc[0, "roc_auc_mean"] == 0.85
+
+
+def test_pooled_summary():
+    from shoplift_core.metrics import pooled_summary
+    rng = np.random.default_rng(0)
+    rows = []
+    for seed in (0, 1):
+        for i in range(40):
+            y = i % 2
+            for role in ("val", "test"):
+                rows.append({"model": "a", "view": "tube / gray", "seed": seed, "rel_path": f"c{i}", "label": y,
+                             "logit": y + rng.normal(0, 0.3), "role": role, "probe": "none"})
+    preds = pd.DataFrame(rows)
+    sessions = pd.Series({f"c{i}": f"S{i // 4}" for i in range(40)})
+    out = pooled_summary(preds, sessions, n_boot=50)
+    r = out.iloc[0]
+    assert r["seeds"] == 2 and r["clips"] == 40 and r["sessions"] == 10
+    assert r["pooled_auc_mean"] > 0.9 and r["ci95_low"] <= r["seed_avg_auc"] <= r["ci95_high"]

@@ -9,7 +9,7 @@ The data is the *Shop DataSet*: 855 MP4 files from one fixed camera in one shop,
 - [x] **Phase 1 – Setup**: repository, data index, video reader, GPU smoke test (passed on Kaggle: 2× T4, PyTorch 2.11, CUDA 13.0)
 - [x] **Phase 2 – Data audit**: exact copies, clock OCR, sessions and time blocks, locked stress test, frozen folds, shortcut baselines
 - [x] **Phase 3 – Person tubes and clip cache**: session backgrounds, person tubes, 5 fps cache, sampling, augmentation
-- [ ] **Phase 4 – Track A**: R(2+1)D 3D CNN, CNN + BiGRU, video transformer, from scratch on the tubes. 4a done (`reports/phase4/`: the tube models learned where the person stands); 4b (person-only and relocated backgrounds) ready to run
+- [ ] **Phase 4 – Track A**: R(2+1)D 3D CNN, CNN + BiGRU, video transformer, from scratch on the tubes. 4a done (`reports/phase4/`: the tube models learned where the person stands); 4b done (`reports/phase4b/`: R(2+1)D with the background masked is the best, pooled ROC-AUC 0.79, 95% 0.65–0.90); 4c (`mask` vs `gray` vs `silhouette`, 3 seeds: movement or clothes?) ready to run
 - [ ] Phase 5 – Track B: person tubes, pretrained video encoder, pose stream, fusion
 - [ ] Phase 6 – Final test on the locked stress test
 - [ ] Phase 7 – Django deployment and report

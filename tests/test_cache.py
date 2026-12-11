@@ -124,7 +124,7 @@ def test_cached_dataset_backgrounds(tmp_path):
     cache = ClipCache(tmp_path / "cache")
     rels = list(clips["rel_path"])
     torch.manual_seed(0)
-    for bg in ("swap", "relocate", "mask"):
+    for bg in ("swap", "relocate", "mask", "gray", "silhouette"):
         for train in (True, False):
             ds = CachedClipDataset(cache, rels, train=train, background=bg, bg_swap_p=1.0)
             x, y, i = ds[1]
@@ -133,5 +133,14 @@ def test_cached_dataset_backgrounds(tmp_path):
         assert CachedClipDataset(cache, rels, probe=probe, background="relocate")[0][0].shape == (3, 16, 112, 112)
     with pytest.raises(ValueError):
         CachedClipDataset(cache, rels, background="mask", probe="background")
+    for train in (True, False):                                  # gray: the three channels are equal
+        xg = CachedClipDataset(cache, rels, train=train, background="gray")[1][0]
+        raw = xg * ds.std + ds.mean
+        assert torch.allclose(raw[0], raw[1], atol=1e-5) and torch.allclose(raw[1], raw[2], atol=1e-5)
+    xs = CachedClipDataset(cache, rels, background="silhouette")[1][0]
+    raw = (xs * ds.std + ds.mean) * 255                          # silhouette: only grey and white (plus the feather)
+    assert raw.max() > 250 and (raw >= ds.grey.min() - 1).all()
+    with pytest.raises(ValueError):
+        CachedClipDataset(cache, rels, background="silhouette", probe="swap")
     ctx = CachedClipDataset(cache, rels, view="context", train=True)
     assert ctx[0][0].shape == (3, 16, 112, 136)

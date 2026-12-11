@@ -1,0 +1,5 @@
+model,view,background,runs,roc_auc_mean,roc_auc_std,balanced_accuracy_mean,balanced_accuracy_std,f1_mean,f1_std,background_auc_mean,background_auc_std,swap_auc_mean,swap_auc_std
+cnn_rnn,tube / mask,mask,5,0.755,0.142,0.621,0.106,0.498,0.268,,,,
+r2plus1d,tube / mask,mask,5,0.828,0.144,0.682,0.093,0.617,0.089,,,,
+r2plus1d,tube / relocate,relocate,5,0.75,0.114,0.64,0.072,0.545,0.122,0.602,0.08,0.757,0.103
+transformer,tube / mask,mask,5,0.525,0.167,0.512,0.09,0.449,0.24,,,,

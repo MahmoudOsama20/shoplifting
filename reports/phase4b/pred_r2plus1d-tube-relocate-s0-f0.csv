@@ -1,0 +1,428 @@
+rel_path,label,logit,role,probe
+shop lifters/shop_lifter_42.mp4,1,1.2265625,val,none
+shop lifters/shop_lifter_43.mp4,1,0.8720703125,val,none
+shop lifters/shop_lifter_44.mp4,1,1.224609375,val,none
+shop lifters/shop_lifter_45.mp4,1,1.3125,val,none
+shop lifters/shop_lifter_46.mp4,1,1.1103515625,val,none
+shop lifters/shop_lifter_47.mp4,1,1.3359375,val,none
+shop lifters/shop_lifter_48.mp4,1,0.32275390625,val,none
+shop lifters/shop_lifter_49.mp4,1,0.69970703125,val,none
+shop lifters/shop_lifter_50.mp4,1,0.324462890625,val,none
+shop lifters/shop_lifter_51.mp4,1,0.71826171875,val,none
+shop lifters/shop_lifter_52.mp4,1,0.6533203125,val,none
+shop lifters/shop_lifter_53.mp4,1,0.85693359375,val,none
+shop lifters/shop_lifter_54.mp4,1,1.267578125,val,none
+shop lifters/shop_lifter_55.mp4,1,1.240234375,val,none
+shop lifters/shop_lifter_56.mp4,1,0.98974609375,val,none
+shop lifters/shop_lifter_57.mp4,1,1.4853515625,val,none
+shop lifters/videppppsss_19.mp4,1,1.8681640625,val,none
+shop lifters/videppppsss_20.mp4,1,1.5908203125,val,none
+shop lifters/videppppsss_21.mp4,1,1.8740234375,val,none
+shop lifters/videppppsss_22.mp4,1,1.4775390625,val,none
+shop lifters/videppppsss_23.mp4,1,1.720703125,val,none
+shop lifters/videppppsss_24.mp4,1,1.556640625,val,none
+shop lifters/videppppsss_25.mp4,1,1.255859375,val,none
+shop lifters/videppppsss_26.mp4,1,1.70703125,val,none
+shop lifters/videppppsss_27.mp4,1,1.20703125,val,none
+shop lifters/videppppsss_28.mp4,1,1.58984375,val,none
+shop lifters/videppppsss_29.mp4,1,1.72265625,val,none
+shop lifters/videppppsss_30.mp4,1,1.529296875,val,none
+shop lifters/videppppsss_31.mp4,1,1.9443359375,val,none
+shop lifters/videppppsss_32.mp4,1,2.013671875,val,none
+shop lifters/videppppsss_33.mp4,1,1.8037109375,val,none
+non shop lifters/shop_lifter_n_132.mp4,0,-0.28759765625,val,none
+non shop lifters/shop_lifter_n_133.mp4,0,-0.4189453125,val,none
+non shop lifters/shop_lifter_n_134.mp4,0,-0.6162109375,val,none
+non shop lifters/shop_lifter_n_135.mp4,0,0.271484375,val,none
+non shop lifters/shop_lifter_n_136.mp4,0,0.033233642578125,val,none
+non shop lifters/shop_lifter_n_137.mp4,0,-0.32763671875,val,none
+non shop lifters/shop_lifter_n_138.mp4,0,-0.9501953125,val,none
+non shop lifters/shop_lifter_n_139.mp4,0,-0.46044921875,val,none
+non shop lifters/shop_lifter_n_140.mp4,0,0.353271484375,val,none
+non shop lifters/shop_lifter_n_141.mp4,0,0.60498046875,val,none
+non shop lifters/shop_lifter_n_142.mp4,0,1.1396484375,val,none
+non shop lifters/shop_lifter_n_143.mp4,0,0.56640625,val,none
+non shop lifters/shop_lifter_n_144.mp4,0,-0.109619140625,val,none
+non shop lifters/shop_lifter_n_145.mp4,0,0.97216796875,val,none
+non shop lifters/shop_lifter_n_146.mp4,0,1.5380859375,val,none
+non shop lifters/shop_lifter_n_147.mp4,0,1.2470703125,val,none
+non shop lifters/shop_lifter_n_148.mp4,0,0.81640625,val,none
+non shop lifters/shop_lifter_n_149.mp4,0,-0.48046875,val,none
+non shop lifters/shop_lifter_n_150.mp4,0,-0.1690673828125,val,none
+non shop lifters/shop_lifter_n_151.mp4,0,-0.004848480224609375,val,none
+non shop lifters/shop_lifter_n_152.mp4,0,-0.50244140625,val,none
+non shop lifters/shop_lifter_n_153.mp4,0,1.13671875,val,none
+non shop lifters/shop_lifter_n_154.mp4,0,0.9404296875,val,none
+non shop lifters/shop_lifter_n_155.mp4,0,1.3056640625,val,none
+non shop lifters/shop_lifter_n_156.mp4,0,0.90283203125,val,none
+non shop lifters/shop_lifter_n_37.mp4,0,-1.3857421875,val,none
+non shop lifters/shop_lifter_n_38.mp4,0,-2.119140625,val,none
+non shop lifters/shop_lifter_n_39.mp4,0,0.55419921875,val,none
+non shop lifters/shop_lifter_n_40.mp4,0,-1.09814453125,val,none
+non shop lifters/shop_lifter_n_41.mp4,0,-1.0546875,val,none
+non shop lifters/shop_lifter_n_42.mp4,0,-2.099609375,val,none
+non shop lifters/shop_lifter_n_43.mp4,0,-0.94140625,val,none
+non shop lifters/shop_lifter_n_44.mp4,0,0.004801432291666667,val,none
+non shop lifters/shop_lifter_n_45.mp4,0,-1.720703125,val,none
+non shop lifters/shop_lifter_n_46.mp4,0,-0.70458984375,val,none
+non shop lifters/shop_lifter_n_47.mp4,0,-1.22998046875,val,none
+non shop lifters/shop_lifter_n_48.mp4,0,-0.89794921875,val,none
+non shop lifters/shop_lifter_n_49.mp4,0,-0.306396484375,val,none
+non shop lifters/shop_lifter_n_50.mp4,0,-1.77099609375,val,none
+non shop lifters/shop_lifter_n_51.mp4,0,-2.779296875,val,none
+non shop lifters/shop_lifter_n_52.mp4,0,-2.865234375,val,none
+non shop lifters/shop_lifter_n_53.mp4,0,-0.98095703125,val,none
+non shop lifters/shop_lifter_n_54.mp4,0,-1.6650390625,val,none
+non shop lifters/videppppsss_0.mp4,0,-1.1611328125,val,none
+non shop lifters/videppppsss_1.mp4,0,-0.060821533203125,val,none
+non shop lifters/videppppsss_2.mp4,0,-0.454833984375,val,none
+non shop lifters/videppppsss_3.mp4,0,-0.5185546875,val,none
+non shop lifters/videppppsss_4.mp4,0,-2.197265625,val,none
+shop lifters/shop_lifter_79.mp4,1,1.1328125,test,none
+shop lifters/shop_lifter_80.mp4,1,1.3349609375,test,none
+shop lifters/shop_lifter_81.mp4,1,0.53857421875,test,none
+shop lifters/shop_lifter_82.mp4,1,0.5546875,test,none
+shop lifters/shop_lifter_83.mp4,1,1.2109375,test,none
+shop lifters/shop_lifter_84.mp4,1,-0.64208984375,test,none
+shop lifters/videmmmmmmsss_100.mp4,1,-0.8125,test,none
+shop lifters/videmmmmmmsss_101.mp4,1,-0.1600341796875,test,none
+shop lifters/videmmmmmmsss_102.mp4,1,-0.037109375,test,none
+shop lifters/videmmmmmmsss_85.mp4,1,0.16162109375,test,none
+shop lifters/videmmmmmmsss_86.mp4,1,0.60791015625,test,none
+shop lifters/videmmmmmmsss_87.mp4,1,1.529296875,test,none
+shop lifters/videmmmmmmsss_88.mp4,1,1.220703125,test,none
+shop lifters/videmmmmmmsss_89.mp4,1,1.3857421875,test,none
+shop lifters/videmmmmmmsss_90.mp4,1,1.06640625,test,none
+shop lifters/videmmmmmmsss_91.mp4,1,2.44140625,test,none
+shop lifters/videmmmmmmsss_92.mp4,1,1.1591796875,test,none
+shop lifters/videmmmmmmsss_93.mp4,1,-0.014617919921875,test,none
+shop lifters/videmmmmmmsss_94.mp4,1,0.5302734375,test,none
+shop lifters/videmmmmmmsss_95.mp4,1,-1.0126953125,test,none
+shop lifters/videmmmmmmsss_96.mp4,1,-1.23046875,test,none
+shop lifters/videmmmmmmsss_97.mp4,1,0.99462890625,test,none
+shop lifters/videmmmmmmsss_98.mp4,1,-0.5517578125,test,none
+shop lifters/videmmmmmmsss_99.mp4,1,0.8349609375,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_10.mp4,1,-0.2841796875,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_11.mp4,1,-0.197509765625,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_12.mp4,1,-1.642578125,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_13.mp4,1,-0.0205078125,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_14.mp4,1,0.0626220703125,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_15.mp4,1,-0.0163421630859375,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_16.mp4,1,0.283935546875,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_17.mp4,1,0.42431640625,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_18.mp4,1,0.76904296875,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_19.mp4,1,0.0863037109375,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_20.mp4,1,-0.1602783203125,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_21.mp4,1,-0.4423828125,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_22.mp4,1,0.7626953125,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_23.mp4,1,-1.0439453125,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_24.mp4,1,-0.8330078125,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_25.mp4,1,0.370849609375,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_26.mp4,1,0.2353515625,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_27.mp4,1,-0.26416015625,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_28.mp4,1,-0.076904296875,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_29.mp4,1,-0.88232421875,test,none
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_9.mp4,1,1.6103515625,test,none
+shop lifters/videyyyyyyyyyss_0.mp4,1,0.473388671875,test,none
+shop lifters/videyyyyyyyyyss_1.mp4,1,1.451171875,test,none
+shop lifters/videyyyyyyyyyss_2.mp4,1,-1.552734375,test,none
+shop lifters/videyyyyyyyyyss_3.mp4,1,-0.1881103515625,test,none
+shop lifters/videyyyyyyyyyss_30.mp4,1,1.0927734375,test,none
+shop lifters/videyyyyyyyyyss_31.mp4,1,-0.27587890625,test,none
+shop lifters/videyyyyyyyyyss_32.mp4,1,-1.0244140625,test,none
+shop lifters/videyyyyyyyyyss_33.mp4,1,-0.9130859375,test,none
+shop lifters/videyyyyyyyyyss_34.mp4,1,0.08477783203125,test,none
+shop lifters/videyyyyyyyyyss_35.mp4,1,0.41064453125,test,none
+shop lifters/videyyyyyyyyyss_36.mp4,1,-1.3310546875,test,none
+shop lifters/videyyyyyyyyyss_37.mp4,1,-1.890625,test,none
+shop lifters/videyyyyyyyyyss_38.mp4,1,-0.1690673828125,test,none
+shop lifters/videyyyyyyyyyss_39.mp4,1,-0.296630859375,test,none
+shop lifters/videyyyyyyyyyss_40.mp4,1,0.053131103515625,test,none
+shop lifters/videyyyyyyyyyss_41.mp4,1,-1.2861328125,test,none
+shop lifters/videyyyyyyyyyss_42.mp4,1,-1.1787109375,test,none
+shop lifters/videyyyyyyyyyss_43.mp4,1,-1.5849609375,test,none
+shop lifters/videyyyyyyyyyss_44.mp4,1,-0.7841796875,test,none
+shop lifters/videyyyyyyyyyss_45.mp4,1,-1.0546875,test,none
+shop lifters/videyyyyyyyyyss_46.mp4,1,-0.1820068359375,test,none
+shop lifters/videyyyyyyyyyss_47.mp4,1,-0.169921875,test,none
+shop lifters/videyyyyyyyyyss_48.mp4,1,-0.43994140625,test,none
+shop lifters/videyyyyyyyyyss_49.mp4,1,-0.6669921875,test,none
+shop lifters/videyyyyyyyyyss_50.mp4,1,-0.70458984375,test,none
+shop lifters/videyyyyyyyyyss_51.mp4,1,-0.5751953125,test,none
+shop lifters/videyyyyyyyyyss_52.mp4,1,0.958984375,test,none
+shop lifters/videyyyyyyyyyss_53.mp4,1,1.49609375,test,none
+shop lifters/videyyyyyyyyyss_54.mp4,1,-0.2147216796875,test,none
+shop lifters/videyyyyyyyyyss_55.mp4,1,0.67626953125,test,none
+shop lifters/videyyyyyyzzzzzyyyss_0.mp4,1,-2.744140625,test,none
+shop lifters/videyyyyyyzzzzzyyyss_1.mp4,1,-0.7880859375,test,none
+shop lifters/videyyyyyyzzzzzyyyss_10.mp4,1,-0.2274169921875,test,none
+shop lifters/videyyyyyyzzzzzyyyss_11.mp4,1,-0.7265625,test,none
+shop lifters/videyyyyyyzzzzzyyyss_12.mp4,1,0.5830078125,test,none
+shop lifters/videyyyyyyzzzzzyyyss_13.mp4,1,0.467041015625,test,none
+shop lifters/videyyyyyyzzzzzyyyss_14.mp4,1,1.583984375,test,none
+shop lifters/videyyyyyyzzzzzyyyss_15.mp4,1,-2.900390625,test,none
+shop lifters/videyyyyyyzzzzzyyyss_16.mp4,1,-3.033203125,test,none
+shop lifters/videyyyyyyzzzzzyyyss_17.mp4,1,-1.4833984375,test,none
+shop lifters/videyyyyyyzzzzzyyyss_18.mp4,1,-1.328125,test,none
+shop lifters/videyyyyyyzzzzzyyyss_19.mp4,1,-0.70556640625,test,none
+shop lifters/videyyyyyyzzzzzyyyss_2.mp4,1,-1.0888671875,test,none
+shop lifters/videyyyyyyzzzzzyyyss_20.mp4,1,1.296875,test,none
+shop lifters/videyyyyyyzzzzzyyyss_21.mp4,1,0.134521484375,test,none
+shop lifters/videyyyyyyzzzzzyyyss_3.mp4,1,-1.462890625,test,none
+shop lifters/videyyyyyyzzzzzyyyss_4.mp4,1,-2.259765625,test,none
+shop lifters/videyyyyyyzzzzzyyyss_5.mp4,1,-1.421875,test,none
+shop lifters/videyyyyyyzzzzzyyyss_6.mp4,1,-1.7060546875,test,none
+shop lifters/videyyyyyyzzzzzyyyss_7.mp4,1,-1.810546875,test,none
+shop lifters/videyyyyyyzzzzzyyyss_8.mp4,1,-1.2255859375,test,none
+shop lifters/videyyyyyyzzzzzyyyss_9.mp4,1,1.2275390625,test,none
+non shop lifters/videppppsss_63.mp4,0,1.1123046875,test,none
+non shop lifters/videppppsss_64.mp4,0,-1.5478515625,test,none
+non shop lifters/videppppsss_65.mp4,0,-0.80810546875,test,none
+non shop lifters/videppppsss_66.mp4,0,-1.6728515625,test,none
+non shop lifters/videppppsss_67.mp4,0,-0.54833984375,test,none
+non shop lifters/videppppsss_68.mp4,0,-0.85009765625,test,none
+non shop lifters/videppppsss_69.mp4,0,-0.394287109375,test,none
+non shop lifters/videppppsss_70.mp4,0,-1.107421875,test,none
+non shop lifters/videppppsss_71.mp4,0,-0.282958984375,test,none
+non shop lifters/videppppsss_72.mp4,0,-1.4765625,test,none
+non shop lifters/videppppsss_73.mp4,0,-1.3349609375,test,none
+non shop lifters/videppppsss_74.mp4,0,-1.2666015625,test,none
+non shop lifters/videppppsss_75.mp4,0,-0.6064453125,test,none
+non shop lifters/videppppsss_76.mp4,0,-0.319580078125,test,none
+non shop lifters/videppppsss_77.mp4,0,-0.8994140625,test,none
+non shop lifters/videppppsss_78.mp4,0,-0.134521484375,test,none
+non shop lifters/videppppsss_79.mp4,0,-0.8193359375,test,none
+non shop lifters/videppppsss_80.mp4,0,-0.74169921875,test,none
+non shop lifters/videppppsss_81.mp4,0,-0.841796875,test,none
+shop lifters/shop_lifter_79.mp4,1,0.9248046875,test,background
+shop lifters/shop_lifter_80.mp4,1,1.2451171875,test,background
+shop lifters/shop_lifter_81.mp4,1,1.2041015625,test,background
+shop lifters/shop_lifter_82.mp4,1,1.2783203125,test,background
+shop lifters/shop_lifter_83.mp4,1,0.9892578125,test,background
+shop lifters/shop_lifter_84.mp4,1,1.1552734375,test,background
+shop lifters/videmmmmmmsss_100.mp4,1,1.275390625,test,background
+shop lifters/videmmmmmmsss_101.mp4,1,1.3095703125,test,background
+shop lifters/videmmmmmmsss_102.mp4,1,1.4697265625,test,background
+shop lifters/videmmmmmmsss_85.mp4,1,1.4990234375,test,background
+shop lifters/videmmmmmmsss_86.mp4,1,1.748046875,test,background
+shop lifters/videmmmmmmsss_87.mp4,1,1.642578125,test,background
+shop lifters/videmmmmmmsss_88.mp4,1,1.4697265625,test,background
+shop lifters/videmmmmmmsss_89.mp4,1,1.1533203125,test,background
+shop lifters/videmmmmmmsss_90.mp4,1,0.8720703125,test,background
+shop lifters/videmmmmmmsss_91.mp4,1,1.646484375,test,background
+shop lifters/videmmmmmmsss_92.mp4,1,1.3408203125,test,background
+shop lifters/videmmmmmmsss_93.mp4,1,1.2685546875,test,background
+shop lifters/videmmmmmmsss_94.mp4,1,1.3544921875,test,background
+shop lifters/videmmmmmmsss_95.mp4,1,1.4169921875,test,background
+shop lifters/videmmmmmmsss_96.mp4,1,1.3056640625,test,background
+shop lifters/videmmmmmmsss_97.mp4,1,1.3955078125,test,background
+shop lifters/videmmmmmmsss_98.mp4,1,1.109375,test,background
+shop lifters/videmmmmmmsss_99.mp4,1,1.2705078125,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_10.mp4,1,0.96484375,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_11.mp4,1,1.36328125,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_12.mp4,1,0.89013671875,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_13.mp4,1,1.140625,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_14.mp4,1,1.4931640625,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_15.mp4,1,1.4423828125,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_16.mp4,1,1.4697265625,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_17.mp4,1,0.9482421875,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_18.mp4,1,1.2333984375,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_19.mp4,1,1.408203125,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_20.mp4,1,1.39453125,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_21.mp4,1,1.4580078125,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_22.mp4,1,1.1396484375,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_23.mp4,1,1.220703125,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_24.mp4,1,0.66943359375,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_25.mp4,1,0.6171875,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_26.mp4,1,1.4306640625,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_27.mp4,1,1.2724609375,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_28.mp4,1,0.9921875,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_29.mp4,1,1.0849609375,test,background
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_9.mp4,1,1.62890625,test,background
+shop lifters/videyyyyyyyyyss_0.mp4,1,1.06640625,test,background
+shop lifters/videyyyyyyyyyss_1.mp4,1,1.515625,test,background
+shop lifters/videyyyyyyyyyss_2.mp4,1,1.138671875,test,background
+shop lifters/videyyyyyyyyyss_3.mp4,1,1.20703125,test,background
+shop lifters/videyyyyyyyyyss_30.mp4,1,1.5712890625,test,background
+shop lifters/videyyyyyyyyyss_31.mp4,1,1.3544921875,test,background
+shop lifters/videyyyyyyyyyss_32.mp4,1,1.103515625,test,background
+shop lifters/videyyyyyyyyyss_33.mp4,1,0.90625,test,background
+shop lifters/videyyyyyyyyyss_34.mp4,1,1.1435546875,test,background
+shop lifters/videyyyyyyyyyss_35.mp4,1,1.462890625,test,background
+shop lifters/videyyyyyyyyyss_36.mp4,1,1.4462890625,test,background
+shop lifters/videyyyyyyyyyss_37.mp4,1,1.4033203125,test,background
+shop lifters/videyyyyyyyyyss_38.mp4,1,1.46875,test,background
+shop lifters/videyyyyyyyyyss_39.mp4,1,1.458984375,test,background
+shop lifters/videyyyyyyyyyss_40.mp4,1,1.1953125,test,background
+shop lifters/videyyyyyyyyyss_41.mp4,1,1.5400390625,test,background
+shop lifters/videyyyyyyyyyss_42.mp4,1,1.2119140625,test,background
+shop lifters/videyyyyyyyyyss_43.mp4,1,1.251953125,test,background
+shop lifters/videyyyyyyyyyss_44.mp4,1,1.22265625,test,background
+shop lifters/videyyyyyyyyyss_45.mp4,1,1.0869140625,test,background
+shop lifters/videyyyyyyyyyss_46.mp4,1,1.166015625,test,background
+shop lifters/videyyyyyyyyyss_47.mp4,1,1.39453125,test,background
+shop lifters/videyyyyyyyyyss_48.mp4,1,1.453125,test,background
+shop lifters/videyyyyyyyyyss_49.mp4,1,1.548828125,test,background
+shop lifters/videyyyyyyyyyss_50.mp4,1,1.2392578125,test,background
+shop lifters/videyyyyyyyyyss_51.mp4,1,1.541015625,test,background
+shop lifters/videyyyyyyyyyss_52.mp4,1,1.4873046875,test,background
+shop lifters/videyyyyyyyyyss_53.mp4,1,1.2978515625,test,background
+shop lifters/videyyyyyyyyyss_54.mp4,1,1.4853515625,test,background
+shop lifters/videyyyyyyyyyss_55.mp4,1,1.712890625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_0.mp4,1,-0.040679931640625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_1.mp4,1,1.4326171875,test,background
+shop lifters/videyyyyyyzzzzzyyyss_10.mp4,1,1.40625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_11.mp4,1,1.57421875,test,background
+shop lifters/videyyyyyyzzzzzyyyss_12.mp4,1,1.197265625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_13.mp4,1,1.220703125,test,background
+shop lifters/videyyyyyyzzzzzyyyss_14.mp4,1,1.609375,test,background
+shop lifters/videyyyyyyzzzzzyyyss_15.mp4,1,0.810546875,test,background
+shop lifters/videyyyyyyzzzzzyyyss_16.mp4,1,1.2294921875,test,background
+shop lifters/videyyyyyyzzzzzyyyss_17.mp4,1,0.830078125,test,background
+shop lifters/videyyyyyyzzzzzyyyss_18.mp4,1,0.72900390625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_19.mp4,1,0.99658203125,test,background
+shop lifters/videyyyyyyzzzzzyyyss_2.mp4,1,1.5693359375,test,background
+shop lifters/videyyyyyyzzzzzyyyss_20.mp4,1,1.4296875,test,background
+shop lifters/videyyyyyyzzzzzyyyss_21.mp4,1,0.88232421875,test,background
+shop lifters/videyyyyyyzzzzzyyyss_3.mp4,1,1.6181640625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_4.mp4,1,1.3759765625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_5.mp4,1,1.1796875,test,background
+shop lifters/videyyyyyyzzzzzyyyss_6.mp4,1,1.5244140625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_7.mp4,1,1.2734375,test,background
+shop lifters/videyyyyyyzzzzzyyyss_8.mp4,1,1.462890625,test,background
+shop lifters/videyyyyyyzzzzzyyyss_9.mp4,1,1.533203125,test,background
+non shop lifters/videppppsss_63.mp4,0,1.326171875,test,background
+non shop lifters/videppppsss_64.mp4,0,0.7802734375,test,background
+non shop lifters/videppppsss_65.mp4,0,0.6865234375,test,background
+non shop lifters/videppppsss_66.mp4,0,0.57373046875,test,background
+non shop lifters/videppppsss_67.mp4,0,1.46875,test,background
+non shop lifters/videppppsss_68.mp4,0,1.44140625,test,background
+non shop lifters/videppppsss_69.mp4,0,1.6142578125,test,background
+non shop lifters/videppppsss_70.mp4,0,1.5400390625,test,background
+non shop lifters/videppppsss_71.mp4,0,1.498046875,test,background
+non shop lifters/videppppsss_72.mp4,0,1.47265625,test,background
+non shop lifters/videppppsss_73.mp4,0,1.4921875,test,background
+non shop lifters/videppppsss_74.mp4,0,1.208984375,test,background
+non shop lifters/videppppsss_75.mp4,0,1.03125,test,background
+non shop lifters/videppppsss_76.mp4,0,1.119140625,test,background
+non shop lifters/videppppsss_77.mp4,0,0.904296875,test,background
+non shop lifters/videppppsss_78.mp4,0,1.2421875,test,background
+non shop lifters/videppppsss_79.mp4,0,1.275390625,test,background
+non shop lifters/videppppsss_80.mp4,0,1.564453125,test,background
+non shop lifters/videppppsss_81.mp4,0,1.3173828125,test,background
+shop lifters/shop_lifter_79.mp4,1,1.138671875,test,swap
+shop lifters/shop_lifter_80.mp4,1,1.232421875,test,swap
+shop lifters/shop_lifter_81.mp4,1,0.51513671875,test,swap
+shop lifters/shop_lifter_82.mp4,1,0.552734375,test,swap
+shop lifters/shop_lifter_83.mp4,1,1.125,test,swap
+shop lifters/shop_lifter_84.mp4,1,-0.60009765625,test,swap
+shop lifters/videmmmmmmsss_100.mp4,1,-0.7646484375,test,swap
+shop lifters/videmmmmmmsss_101.mp4,1,-0.154052734375,test,swap
+shop lifters/videmmmmmmsss_102.mp4,1,-0.0084228515625,test,swap
+shop lifters/videmmmmmmsss_85.mp4,1,0.2108154296875,test,swap
+shop lifters/videmmmmmmsss_86.mp4,1,0.59765625,test,swap
+shop lifters/videmmmmmmsss_87.mp4,1,1.5673828125,test,swap
+shop lifters/videmmmmmmsss_88.mp4,1,1.1923828125,test,swap
+shop lifters/videmmmmmmsss_89.mp4,1,1.486328125,test,swap
+shop lifters/videmmmmmmsss_90.mp4,1,1.05859375,test,swap
+shop lifters/videmmmmmmsss_91.mp4,1,2.42578125,test,swap
+shop lifters/videmmmmmmsss_92.mp4,1,1.1640625,test,swap
+shop lifters/videmmmmmmsss_93.mp4,1,0.042083740234375,test,swap
+shop lifters/videmmmmmmsss_94.mp4,1,0.57666015625,test,swap
+shop lifters/videmmmmmmsss_95.mp4,1,-0.9150390625,test,swap
+shop lifters/videmmmmmmsss_96.mp4,1,-1.1728515625,test,swap
+shop lifters/videmmmmmmsss_97.mp4,1,1.015625,test,swap
+shop lifters/videmmmmmmsss_98.mp4,1,-0.5361328125,test,swap
+shop lifters/videmmmmmmsss_99.mp4,1,0.83056640625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_10.mp4,1,-0.340576171875,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_11.mp4,1,-0.17822265625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_12.mp4,1,-1.603515625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_13.mp4,1,0.027984619140625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_14.mp4,1,0.058349609375,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_15.mp4,1,-0.0274810791015625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_16.mp4,1,0.116455078125,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_17.mp4,1,0.6533203125,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_18.mp4,1,0.77978515625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_19.mp4,1,0.14208984375,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_20.mp4,1,-0.1236572265625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_21.mp4,1,-0.52587890625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_22.mp4,1,0.83447265625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_23.mp4,1,-0.98828125,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_24.mp4,1,-0.8740234375,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_25.mp4,1,0.42724609375,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_26.mp4,1,0.2230224609375,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_27.mp4,1,-0.0751953125,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_28.mp4,1,-0.168701171875,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_29.mp4,1,-0.8525390625,test,swap
+shop lifters/videyyyyyynnnnnnzzzzzyyyss_9.mp4,1,1.7080078125,test,swap
+shop lifters/videyyyyyyyyyss_0.mp4,1,0.501953125,test,swap
+shop lifters/videyyyyyyyyyss_1.mp4,1,1.51953125,test,swap
+shop lifters/videyyyyyyyyyss_2.mp4,1,-1.564453125,test,swap
+shop lifters/videyyyyyyyyyss_3.mp4,1,-0.1861572265625,test,swap
+shop lifters/videyyyyyyyyyss_30.mp4,1,1.1806640625,test,swap
+shop lifters/videyyyyyyyyyss_31.mp4,1,-0.2413330078125,test,swap
+shop lifters/videyyyyyyyyyss_32.mp4,1,-0.9609375,test,swap
+shop lifters/videyyyyyyyyyss_33.mp4,1,-0.85888671875,test,swap
+shop lifters/videyyyyyyyyyss_34.mp4,1,0.0226898193359375,test,swap
+shop lifters/videyyyyyyyyyss_35.mp4,1,0.349365234375,test,swap
+shop lifters/videyyyyyyyyyss_36.mp4,1,-1.2685546875,test,swap
+shop lifters/videyyyyyyyyyss_37.mp4,1,-1.8876953125,test,swap
+shop lifters/videyyyyyyyyyss_38.mp4,1,-0.12255859375,test,swap
+shop lifters/videyyyyyyyyyss_39.mp4,1,-0.30517578125,test,swap
+shop lifters/videyyyyyyyyyss_40.mp4,1,0.09283447265625,test,swap
+shop lifters/videyyyyyyyyyss_41.mp4,1,-1.2333984375,test,swap
+shop lifters/videyyyyyyyyyss_42.mp4,1,-1.1513671875,test,swap
+shop lifters/videyyyyyyyyyss_43.mp4,1,-1.5791015625,test,swap
+shop lifters/videyyyyyyyyyss_44.mp4,1,-0.7158203125,test,swap
+shop lifters/videyyyyyyyyyss_45.mp4,1,-1.0263671875,test,swap
+shop lifters/videyyyyyyyyyss_46.mp4,1,-0.20654296875,test,swap
+shop lifters/videyyyyyyyyyss_47.mp4,1,-0.172607421875,test,swap
+shop lifters/videyyyyyyyyyss_48.mp4,1,-0.38330078125,test,swap
+shop lifters/videyyyyyyyyyss_49.mp4,1,-0.625,test,swap
+shop lifters/videyyyyyyyyyss_50.mp4,1,-0.646484375,test,swap
+shop lifters/videyyyyyyyyyss_51.mp4,1,-0.470947265625,test,swap
+shop lifters/videyyyyyyyyyss_52.mp4,1,0.92724609375,test,swap
+shop lifters/videyyyyyyyyyss_53.mp4,1,1.45703125,test,swap
+shop lifters/videyyyyyyyyyss_54.mp4,1,-0.1807861328125,test,swap
+shop lifters/videyyyyyyyyyss_55.mp4,1,0.7412109375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_0.mp4,1,-2.5703125,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_1.mp4,1,-0.7255859375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_10.mp4,1,-0.1907958984375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_11.mp4,1,-0.5849609375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_12.mp4,1,0.7880859375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_13.mp4,1,0.55322265625,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_14.mp4,1,1.66015625,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_15.mp4,1,-2.916015625,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_16.mp4,1,-3.046875,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_17.mp4,1,-1.375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_18.mp4,1,-1.2333984375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_19.mp4,1,-0.64990234375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_2.mp4,1,-0.91162109375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_20.mp4,1,1.349609375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_21.mp4,1,0.227294921875,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_3.mp4,1,-1.490234375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_4.mp4,1,-2.2890625,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_5.mp4,1,-1.4365234375,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_6.mp4,1,-1.69921875,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_7.mp4,1,-1.8935546875,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_8.mp4,1,-1.294921875,test,swap
+shop lifters/videyyyyyyzzzzzyyyss_9.mp4,1,1.1943359375,test,swap
+non shop lifters/videppppsss_63.mp4,0,0.9970703125,test,swap
+non shop lifters/videppppsss_64.mp4,0,-1.4736328125,test,swap
+non shop lifters/videppppsss_65.mp4,0,-0.8720703125,test,swap
+non shop lifters/videppppsss_66.mp4,0,-1.673828125,test,swap
+non shop lifters/videppppsss_67.mp4,0,-0.51611328125,test,swap
+non shop lifters/videppppsss_68.mp4,0,-0.912109375,test,swap
+non shop lifters/videppppsss_69.mp4,0,-0.363525390625,test,swap
+non shop lifters/videppppsss_70.mp4,0,-1.1201171875,test,swap
+non shop lifters/videppppsss_71.mp4,0,-0.255615234375,test,swap
+non shop lifters/videppppsss_72.mp4,0,-1.44921875,test,swap
+non shop lifters/videppppsss_73.mp4,0,-1.2890625,test,swap
+non shop lifters/videppppsss_74.mp4,0,-1.322265625,test,swap
+non shop lifters/videppppsss_75.mp4,0,-0.61181640625,test,swap
+non shop lifters/videppppsss_76.mp4,0,-0.2529296875,test,swap
+non shop lifters/videppppsss_77.mp4,0,-0.892578125,test,swap
+non shop lifters/videppppsss_78.mp4,0,-0.1298828125,test,swap
+non shop lifters/videppppsss_79.mp4,0,-0.8115234375,test,swap
+non shop lifters/videppppsss_80.mp4,0,-0.78759765625,test,swap
+non shop lifters/videppppsss_81.mp4,0,-0.826171875,test,swap

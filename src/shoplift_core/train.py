@@ -33,7 +33,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from .data.cache import ClipCache
-from .data.cache_dataset import CachedClipDataset
+from .data.cache_dataset import BACKGROUNDS, PERSON_ONLY, CachedClipDataset
 from .data.splits import get_fold, load_splits
 from .metrics import binary_metrics, choose_threshold
 from .models import build_model, count_parameters
@@ -46,7 +46,7 @@ DEFAULT_EPOCHS = {"r2plus1d": 60, "cnn_rnn": 60, "transformer": 80}
 class RunConfig:
     model: str
     view: str = "tube"
-    background: str = "swap"                     # swap | relocate | mask (see CachedClipDataset)
+    background: str = "swap"                     # swap | relocate | mask | gray | silhouette (see CachedClipDataset)
     seed: int = 0
     fold: int = 0
     epochs: int | None = None
@@ -202,7 +202,7 @@ def run(cfg: RunConfig, cache_dir: str | Path, splits_path: str | Path, out_dir:
               **binary_metrics(test_ds.labels, z_test, threshold)}
     preds = [pd.DataFrame({"rel_path": ds.rel_paths, "label": ds.labels.astype(int), "logit": z, "role": role,
                            "probe": "none"}) for ds, z, role in ((val_ds, z_val, "val"), (test_ds, z_test, "test"))]
-    if cfg.view == "tube" and cfg.background != "mask":
+    if cfg.view == "tube" and cfg.background not in PERSON_ONLY:
         for probe in ("background", "swap"):
             ds = CachedClipDataset(cache, parts["test"], train=False, probe=probe, **kw)
             z = predict(model, ds, device, num_workers=cfg.num_workers)
@@ -265,7 +265,7 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--model", required=True, choices=list(DEFAULT_LR))
     p.add_argument("--view", default="tube", choices=["tube", "context"])
-    p.add_argument("--background", default="swap", choices=["swap", "relocate", "mask"])
+    p.add_argument("--background", default="swap", choices=list(BACKGROUNDS))
     p.add_argument("--seeds", type=int, nargs="+", default=[0])
     p.add_argument("--folds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     p.add_argument("--epochs", type=int)
