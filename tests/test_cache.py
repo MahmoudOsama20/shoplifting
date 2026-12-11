@@ -105,3 +105,33 @@ def test_build_cache_on_synthetic_videos(tmp_path):
     assert f.shape == (2, 128, 128, 3) and cache.frames("a/c1.mp4", [0], "context").shape == (1, 112, 136, 3)
     assert cache.masks("a/c0.mp4", [3]).shape == (1, 128, 128) and cache.masks("a/c0.mp4", [3]).sum() > 0
     assert cache.background("S02").shape == (288, 352, 3)
+
+
+def test_cached_dataset_backgrounds(tmp_path):
+    torch = pytest.importorskip("torch")
+    from shoplift_core.data.cache_dataset import CachedClipDataset
+
+    root = tmp_path / "data"
+    (root / "a").mkdir(parents=True)
+    write_video(root / "a" / "c0.mp4", n=40, start_x=100)
+    write_video(root / "a" / "c1.mp4", n=40, start_x=300, colour=(255, 0, 0))
+    clips = pd.DataFrame({"rel_path": ["a/c0.mp4", "a/c1.mp4"], "clip_id": ["c0", "c1"], "label": [0, 1],
+                          "label_name": ["normal", "shoplifting"], "session": ["S01", "S02"],
+                          "block": ["B1", "B2"], "split": ["dev", "dev"], "frames_decoded": [40, 40],
+                          "fps": [25.0, 25.0]})
+    build_cache(clips, root, tmp_path / "cache", workers=1)
+    write_meta(tmp_path / "cache", normalisation={})
+    cache = ClipCache(tmp_path / "cache")
+    rels = list(clips["rel_path"])
+    torch.manual_seed(0)
+    for bg in ("swap", "relocate", "mask"):
+        for train in (True, False):
+            ds = CachedClipDataset(cache, rels, train=train, background=bg, bg_swap_p=1.0)
+            x, y, i = ds[1]
+            assert x.shape == (3, 16, 112, 112) and torch.isfinite(x).all() and float(y) == 1.0
+    for probe in ("background", "swap"):
+        assert CachedClipDataset(cache, rels, probe=probe, background="relocate")[0][0].shape == (3, 16, 112, 112)
+    with pytest.raises(ValueError):
+        CachedClipDataset(cache, rels, background="mask", probe="background")
+    ctx = CachedClipDataset(cache, rels, view="context", train=True)
+    assert ctx[0][0].shape == (3, 16, 112, 136)

@@ -9,7 +9,7 @@ The data is the *Shop DataSet*: 855 MP4 files from one fixed camera in one shop,
 - [x] **Phase 1 – Setup**: repository, data index, video reader, GPU smoke test (passed on Kaggle: 2× T4, PyTorch 2.11, CUDA 13.0)
 - [x] **Phase 2 – Data audit**: exact copies, clock OCR, sessions and time blocks, locked stress test, frozen folds, shortcut baselines
 - [x] **Phase 3 – Person tubes and clip cache**: session backgrounds, person tubes, 5 fps cache, sampling, augmentation
-- [ ] **Phase 4 – Track A**: R(2+1)D 3D CNN, CNN + BiGRU, video transformer, from scratch on the tubes (notebook ready, run it on Kaggle)
+- [ ] **Phase 4 – Track A**: R(2+1)D 3D CNN, CNN + BiGRU, video transformer, from scratch on the tubes. 4a done (`reports/phase4/`: the tube models learned where the person stands); 4b (person-only and relocated backgrounds) ready to run
 - [ ] Phase 5 – Track B: person tubes, pretrained video encoder, pose stream, fusion
 - [ ] Phase 6 – Final test on the locked stress test
 - [ ] Phase 7 – Django deployment and report
@@ -45,8 +45,8 @@ The notebook finds the dataset by itself under `/kaggle/input`, whatever the dat
 
 1. Push the latest code.
 2. Import `notebooks/03_phase4_track_a.ipynb`. Settings: **Accelerator = GPU T4 x2**, **Internet = On**. **Add Input → Notebook Output Files →** the saved Phase 3 notebook.
-3. **Save Version → Save & Run All (Commit)**. It prints a time estimate after a few minutes, then trains 20 runs (3 models + 1 control × 5 folds) on both GPUs.
-4. From the version's Output tab download `phase4_reports.zip`, unzip it here (adds `reports/phase4/`), commit and push. Checkpoints stay on Kaggle (`runs/`).
+3. **Save Version → Save & Run All (Commit)**. It prints a time estimate after a few minutes, then trains the plan in its first cell (`PHASE_TAG`, `PLAN`) on both GPUs.
+4. From the version's Output tab download `<PHASE_TAG>_reports.zip`, unzip it here (adds `reports/<PHASE_TAG>/`), commit and push. Checkpoints stay on Kaggle (`runs/`).
 
 Single runs from a terminal: `python -m shoplift_core.train --cache CACHE --splits data/splits.json --out runs --model r2plus1d --folds 0`.
 

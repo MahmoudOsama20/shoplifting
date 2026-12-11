@@ -34,10 +34,11 @@ def binary_metrics(y, logit, threshold: float = 0.0) -> dict:
     }
 
 
-def summarize_runs(results: pd.DataFrame, by=("model", "view"),
+def summarize_runs(results: pd.DataFrame, by=("model", "view", "background"),
                    cols=("roc_auc", "balanced_accuracy", "f1", "background_auc", "swap_auc")) -> pd.DataFrame:
     """Mean ± std over folds and seeds, one row per model and view."""
     cols = [c for c in cols if c in results.columns]
+    by = [b for b in by if b in results.columns]
     g = results.groupby(list(by))
     out = g[cols].agg(["mean", "std"]).round(3)
     out.columns = [f"{c}_{s}" for c, s in out.columns]

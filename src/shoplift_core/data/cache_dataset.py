@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-from .augment import ClipAugment, background_swap, eval_transform
+from .augment import ClipAugment, background_swap, eval_transform, soft_mask
 from .tubes import crop_square
 from .cache import ClipCache
 from .sampling import MAX_SPAN, EVAL_STRIDE, eval_spans, train_indices
@@ -20,6 +20,15 @@ class CachedClipDataset(Dataset):
     train=False: one item per evaluation span (eval_spans), no augmentation;
                  average the logits per clip_number for the clip score.
     view: 'tube' (person tube, 128 px stored) or 'context' (whole frame, 136x112).
+    background (tube view): what the model sees around the person.
+      'swap'     with probability bg_swap_p (training only) the shop of an other-class
+                 session at the same tube windows (Phase 4a);
+      'relocate' with probability bg_swap_p (training only) the shop of a random session
+                 seen through the tube windows of a random clip of either class, so
+                 neither the shop state nor *where* the person stands says anything
+                 about the label;
+      'mask'     train and test: only the moving pixels (grown and feathered) are kept,
+                 everything else is flat grey: no shop, no location.
     probe (evaluation only, tube view): 'none'; 'background' = the empty shop seen
     through the same tube windows, no person (a model that ignores the shop should
     score ROC-AUC near 0.5); 'swap' = the person kept, the shop replaced by an
@@ -29,7 +38,7 @@ class CachedClipDataset(Dataset):
     def __init__(self, cache: ClipCache | str, rel_paths, train: bool = False, view: str = "tube",
                  t: int = 16, size: tuple[int, int] | None = None, augment: ClipAugment | None = None,
                  bg_swap_p: float = 0.5, max_span: int = MAX_SPAN, eval_stride: int = EVAL_STRIDE,
-                 mean=None, std=None, probe: str = "none"):
+                 mean=None, std=None, probe: str = "none", background: str = "swap"):
         self.cache = cache if isinstance(cache, ClipCache) else ClipCache(cache)
         self.rel_paths = list(rel_paths)
         self.train, self.view, self.t = train, view, t
@@ -40,6 +49,11 @@ class CachedClipDataset(Dataset):
         if probe not in ("none", "background", "swap") or (probe != "none" and (train or view != "tube")):
             raise ValueError("probe 'background' or 'swap' needs train=False and view='tube'")
         self.probe = probe
+        if background not in ("swap", "relocate", "mask") or (background != "swap" and view != "tube"):
+            raise ValueError("background must be 'swap', 'relocate' or 'mask' ('relocate'/'mask' need view='tube')")
+        if background == "mask" and probe != "none":
+            raise ValueError("the probes make no sense with background='mask' (there is no background)")
+        self.background = background
         idx = self.cache.index.set_index("rel_path")
         self.labels = np.array([idx.at[r, "label"] for r in self.rel_paths], np.float32)
         self.sessions = [idx.at[r, "session"] for r in self.rel_paths]
@@ -55,6 +69,11 @@ class CachedClipDataset(Dataset):
         std = std if std is not None else stats.get("std", (0.25, 0.25, 0.25))
         self.mean = torch.tensor(mean, dtype=torch.float32).view(3, 1, 1, 1)
         self.std = torch.tensor(std, dtype=torch.float32).view(3, 1, 1, 1)
+        self.grey = np.clip(np.round(np.asarray(mean) * 255), 0, 255).astype(np.uint8)   # becomes 0 after normalising
+
+    def _mask_out(self, frames, masks):
+        a = soft_mask(masks)[..., None]
+        return (a * frames.astype(np.float32) + (1 - a) * self.grey.astype(np.float32)).round().astype(np.uint8)
 
     def __len__(self) -> int:
         return len(self.items)
@@ -67,10 +86,20 @@ class CachedClipDataset(Dataset):
             rng = np.random.default_rng(int(torch.randint(0, 2**31 - 1, (1,)).item()))
             idx = train_indices(self.cache.n_frames(rel), self.t, rng, self.max_span)
             frames = self.cache.frames(rel, idx, self.view)
-            donors = self.donors[float(self.labels[i])]
-            if self.bg_swap_p and donors and rng.random() < self.bg_swap_p:
-                donor = self.cache.background(donors[int(rng.integers(len(donors)))])
-                frames = background_swap(frames, self.cache.masks(rel, idx), donor, self.cache.boxes(rel, idx))
+            if self.background == "mask":
+                frames = self._mask_out(frames, self.cache.masks(rel, idx))
+            elif self.background == "relocate":
+                if rng.random() < self.bg_swap_p:
+                    j = int(rng.integers(len(self.rel_paths)))           # where: any clip, either class
+                    other = self.rel_paths[j]
+                    boxes = self.cache.boxes(other, train_indices(self.cache.n_frames(other), self.t, rng, self.max_span))
+                    donor = self.cache.background(self.sessions[int(rng.integers(len(self.sessions)))])
+                    frames = background_swap(frames, self.cache.masks(rel, idx), donor, boxes)
+            else:
+                donors = self.donors[float(self.labels[i])]
+                if self.bg_swap_p and donors and rng.random() < self.bg_swap_p:
+                    donor = self.cache.background(donors[int(rng.integers(len(donors)))])
+                    frames = background_swap(frames, self.cache.masks(rel, idx), donor, self.cache.boxes(rel, idx))
             frames = self.augment(frames, rng)
         else:
             frames = self.cache.frames(rel, span, self.view)
@@ -84,6 +113,8 @@ class CachedClipDataset(Dataset):
                 else:
                     donor = self.cache.background(donors[i % len(donors)])
                     frames = background_swap(frames, self.cache.masks(rel, span), donor, boxes)
+            if self.background == "mask":
+                frames = self._mask_out(frames, self.cache.masks(rel, span))
             frames = eval_transform(frames, self.size)
         x = torch.from_numpy(np.ascontiguousarray(frames)).permute(3, 0, 1, 2).float().div_(255.0)
         x = (x - self.mean) / self.std

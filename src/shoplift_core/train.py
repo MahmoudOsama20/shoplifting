@@ -46,6 +46,7 @@ DEFAULT_EPOCHS = {"r2plus1d": 60, "cnn_rnn": 60, "transformer": 80}
 class RunConfig:
     model: str
     view: str = "tube"
+    background: str = "swap"                     # swap | relocate | mask (see CachedClipDataset)
     seed: int = 0
     fold: int = 0
     epochs: int | None = None
@@ -55,7 +56,7 @@ class RunConfig:
     warmup_epochs: int = 3
     label_smoothing: float = 0.1
     t: int = 16
-    bg_swap_p: float = 0.5
+    bg_swap_p: float | None = None               # default 0.5 for swap, 0.8 for relocate
     eval_every: int = 2
     patience: int = 20
     clip_grad: float = 1.0
@@ -66,10 +67,13 @@ class RunConfig:
     def __post_init__(self):
         self.epochs = self.epochs or DEFAULT_EPOCHS[self.model]
         self.lr = self.lr or DEFAULT_LR[self.model]
+        if self.bg_swap_p is None:
+            self.bg_swap_p = 0.8 if self.background == "relocate" else 0.5
 
     @property
     def name(self) -> str:
-        return f"{self.model}-{self.view}-s{self.seed}-f{self.fold}"
+        bg = "" if self.background == "swap" else f"-{self.background}"
+        return f"{self.model}-{self.view}{bg}-s{self.seed}-f{self.fold}"
 
 
 def _seed_everything(seed: int):
@@ -120,9 +124,10 @@ def run(cfg: RunConfig, cache_dir: str | Path, splits_path: str | Path, out_dir:
     cache = ClipCache(cache_dir)
     parts = get_fold(load_splits(splits_path), cfg.seed, cfg.fold)
 
-    train_ds = CachedClipDataset(cache, parts["train"], train=True, view=cfg.view, t=cfg.t, bg_swap_p=cfg.bg_swap_p)
-    val_ds = CachedClipDataset(cache, parts["val"], train=False, view=cfg.view, t=cfg.t)
-    test_ds = CachedClipDataset(cache, parts["test"], train=False, view=cfg.view, t=cfg.t)
+    kw = {"view": cfg.view, "t": cfg.t, "background": cfg.background}
+    train_ds = CachedClipDataset(cache, parts["train"], train=True, bg_swap_p=cfg.bg_swap_p, **kw)
+    val_ds = CachedClipDataset(cache, parts["val"], train=False, **kw)
+    test_ds = CachedClipDataset(cache, parts["test"], train=False, **kw)
     loader = DataLoader(train_ds, batch_size=cfg.batch_size, shuffle=True, drop_last=True,
                         num_workers=cfg.num_workers, pin_memory=device.type == "cuda",
                         persistent_workers=cfg.num_workers > 0)
@@ -189,16 +194,17 @@ def run(cfg: RunConfig, cache_dir: str | Path, splits_path: str | Path, out_dir:
     z_val = predict(model, val_ds, device, num_workers=cfg.num_workers)
     z_test = predict(model, test_ds, device, num_workers=cfg.num_workers)
     threshold = choose_threshold(val_ds.labels, z_val)
-    result = {"run": cfg.name, "model": cfg.model, "view": cfg.view, "seed": cfg.seed, "fold": cfg.fold,
+    result = {"run": cfg.name, "model": cfg.model, "view": cfg.view, "background": cfg.background,
+              "seed": cfg.seed, "fold": cfg.fold,
               "parameters": count_parameters(model), "best_epoch": best["epoch"], "epochs_run": len(history),
               "minutes": round((time.time() - t_start) / 60, 1), "threshold": threshold,
               "val_auc": binary_metrics(val_ds.labels, z_val)["roc_auc"],
               **binary_metrics(test_ds.labels, z_test, threshold)}
     preds = [pd.DataFrame({"rel_path": ds.rel_paths, "label": ds.labels.astype(int), "logit": z, "role": role,
                            "probe": "none"}) for ds, z, role in ((val_ds, z_val, "val"), (test_ds, z_test, "test"))]
-    if cfg.view == "tube":
+    if cfg.view == "tube" and cfg.background != "mask":
         for probe in ("background", "swap"):
-            ds = CachedClipDataset(cache, parts["test"], train=False, view="tube", t=cfg.t, probe=probe)
+            ds = CachedClipDataset(cache, parts["test"], train=False, probe=probe, **kw)
             z = predict(model, ds, device, num_workers=cfg.num_workers)
             result[f"{probe}_auc"] = binary_metrics(ds.labels, z)["roc_auc"]
             preds.append(pd.DataFrame({"rel_path": ds.rel_paths, "label": ds.labels.astype(int), "logit": z,
@@ -216,7 +222,8 @@ def benchmark(cfg: RunConfig, cache_dir, splits_path, steps: int = 12, device: s
     """Seconds per training step (data loading included) after two warm-up steps."""
     device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     parts = get_fold(load_splits(splits_path), cfg.seed, cfg.fold)
-    ds = CachedClipDataset(ClipCache(cache_dir), parts["train"], train=True, view=cfg.view, t=cfg.t)
+    ds = CachedClipDataset(ClipCache(cache_dir), parts["train"], train=True, view=cfg.view, t=cfg.t,
+                           background=cfg.background, bg_swap_p=cfg.bg_swap_p)
     loader = DataLoader(ds, batch_size=cfg.batch_size, shuffle=True, drop_last=True, num_workers=cfg.num_workers,
                         pin_memory=device.type == "cuda")
     model = build_model(cfg.model, **cfg.model_kwargs).to(device)
@@ -245,7 +252,7 @@ def benchmark(cfg: RunConfig, cache_dir, splits_path, steps: int = 12, device: s
         torch.cuda.synchronize()
     sec = (time.time() - t0) / max(n, 1)
     mem = torch.cuda.max_memory_allocated(device) / 2**20 if device.type == "cuda" else 0.0
-    return {"model": cfg.model, "view": cfg.view, "sec_per_step": round(sec, 3),
+    return {"model": cfg.model, "view": cfg.view, "background": cfg.background, "sec_per_step": round(sec, 3),
             "steps_per_epoch": len(loader), "epochs": cfg.epochs,
             "est_minutes_per_run": round(sec * len(loader) * cfg.epochs * 1.15 / 60, 1),   # +15% for validation
             "parameters": count_parameters(model), "peak_gpu_mb": round(mem)}
@@ -258,6 +265,7 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--model", required=True, choices=list(DEFAULT_LR))
     p.add_argument("--view", default="tube", choices=["tube", "context"])
+    p.add_argument("--background", default="swap", choices=["swap", "relocate", "mask"])
     p.add_argument("--seeds", type=int, nargs="+", default=[0])
     p.add_argument("--folds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     p.add_argument("--epochs", type=int)
@@ -268,7 +276,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     for seed in a.seeds:
         for fold in a.folds:
-            cfg = RunConfig(model=a.model, view=a.view, seed=seed, fold=fold, epochs=a.epochs, lr=a.lr,
+            cfg = RunConfig(model=a.model, view=a.view, background=a.background, seed=seed, fold=fold, epochs=a.epochs, lr=a.lr,
                             num_workers=a.num_workers, max_steps_per_epoch=a.max_steps_per_epoch)
             if (Path(a.out) / cfg.name / "result.json").exists() and not a.rerun:
                 print(f"[{cfg.name}] already done, skipped", flush=True)
