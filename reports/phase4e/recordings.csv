@@ -1,0 +1,22 @@
+model,view,recording,label,clips,correct_mean,correct_std,mean_logit
+r2plus1d,tube / gray,R01,0,90,0.722,0.122,-0.621
+r2plus1d,tube / gray,R02,0,81,0.7,0.075,-0.626
+r2plus1d,tube / gray,R03,0,9,0.63,0.128,-0.2
+r2plus1d,tube / gray,R04,1,135,0.474,0.122,0.012
+r2plus1d,tube / gray,R05,1,80,0.75,0.078,0.564
+r2plus1d,tube / gray,R06,0,25,0.467,0.201,0.034
+r2plus1d,tube / gray,R07,1,65,0.626,0.079,0.093
+r2plus1d,tube / mask,R01,0,90,0.404,0.078,0.395
+r2plus1d,tube / mask,R02,0,81,0.646,0.043,-0.515
+r2plus1d,tube / mask,R03,0,9,0.704,0.257,-0.632
+r2plus1d,tube / mask,R04,1,135,0.388,0.299,-0.277
+r2plus1d,tube / mask,R05,1,80,0.3,0.346,-0.63
+r2plus1d,tube / mask,R06,0,25,0.0,0.0,2.044
+r2plus1d,tube / mask,R07,1,65,0.564,0.085,-0.098
+r2plus1d,tube / silhouette,R01,0,90,0.748,0.089,-0.574
+r2plus1d,tube / silhouette,R02,0,81,0.848,0.071,-0.717
+r2plus1d,tube / silhouette,R03,0,9,0.519,0.231,-0.154
+r2plus1d,tube / silhouette,R04,1,135,0.43,0.02,-0.155
+r2plus1d,tube / silhouette,R05,1,80,0.571,0.075,0.088
+r2plus1d,tube / silhouette,R06,0,25,0.347,0.189,0.314
+r2plus1d,tube / silhouette,R07,1,65,0.395,0.111,-0.18

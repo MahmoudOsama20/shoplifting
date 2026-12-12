@@ -1,0 +1,4 @@
+model,view,folds,auc_mean,auc_std,ci95_low,ci95_high,folds_above_0.5,balanced_accuracy_mean
+r2plus1d,tube / gray,9,0.69,0.108,0.607,0.772,9,0.63
+r2plus1d,tube / mask,9,0.396,0.222,0.226,0.567,3,0.415
+r2plus1d,tube / silhouette,9,0.604,0.141,0.496,0.712,7,0.564
