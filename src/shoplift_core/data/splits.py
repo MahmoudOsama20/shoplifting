@@ -12,7 +12,14 @@ and uses leave-one-recording-out: test = recording k, no validation set, train =
 other recordings. The fold assignment is the same for every seed; the seeds only change
 the training randomness.
 
-Both versions share the same locked stress test, never used before Phase 6.
+splits_v3.json (version 3, Phase 4e) fixes a flaw of version 2: every held-out recording
+holds one class, so ROC-AUC had to compare the scores of different fold models, and the
+held-out class decides the training class mix, which shifts each model's scores. In
+version 3 every test fold is one normal and one shoplifting recording, so each model is
+scored on its own predictions only. Each seed is one pairing (a Latin square), so every
+normal-shoplifting pair is tested exactly once across the seeds.
+
+All versions share the same locked stress test, never used before Phase 6.
 """
 
 from __future__ import annotations
@@ -90,6 +97,57 @@ def make_recording_splits(clips: pd.DataFrame, stress: list[str], gap_s: float =
         "groups": {rel: r for rel, r in rec.items()},
         "stress_test": sorted(stress),
         "folds": {str(s): assignment for s in seeds},
+    }
+
+
+PROTOCOL_V3 = ("paired recordings: test = fold k (one normal + one shoplifting recording), no validation, "
+               "train = the other folds; seed s = pairing s")
+
+
+def make_paired_splits(v2: dict, normal_units: list[list[str]], shop_units: list[list[str]]) -> dict:
+    """Version 3 from version 2: test folds pair one normal unit with one shoplifting unit.
+
+    A unit is one or more recordings of v2 (a tiny recording can be joined to another).
+    With n normal and n shoplifting units, seed s tests pairs (normal i, shoplifting (i + s) % n),
+    i = 0..n-1, so over n seeds every normal-shoplifting pair is a test fold exactly once.
+    """
+    n = len(normal_units)
+    if len(shop_units) != n:
+        raise ValueError("need as many normal units as shoplifting units")
+    recs = v2["recordings"]
+    for units, lab in ((normal_units, 0), (shop_units, 1)):
+        for u in units:
+            for r in u:
+                if recs[r]["label"] != lab:
+                    raise ValueError(f"{r} is not class {lab}")
+    used = [r for u in normal_units + shop_units for r in u]
+    if sorted(used) != sorted(recs) or len(set(used)) != len(used):
+        raise ValueError("every v2 recording must be in exactly one unit")
+    groups = v2["groups"]
+    folds, pairs = {}, {}
+    for s in range(n):
+        fold_of = {}
+        for i in range(n):
+            for r in normal_units[i] + shop_units[(i + s) % n]:
+                fold_of[r] = i
+        folds[str(s)] = {rel: fold_of[r] for rel, r in groups.items()}
+        pairs[str(s)] = {str(i): {"normal": normal_units[i], "shoplifting": shop_units[(i + s) % n]} for i in range(n)}
+    return {
+        "version": 3,
+        "created": dt.date.today().isoformat(),
+        "group_by": "recording",
+        "n_splits": n,
+        "validation": False,
+        "test_has_both_classes": True,
+        "seeds": list(range(n)),
+        "protocol": PROTOCOL_V3,
+        "settings": {**v2.get("settings", {}), "from": "splits_v2.json",
+                     "normal_units": normal_units, "shoplifting_units": shop_units},
+        "pairs": pairs,
+        "recordings": recs,
+        "groups": groups,
+        "stress_test": v2["stress_test"],
+        "folds": folds,
     }
 
 

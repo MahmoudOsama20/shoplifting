@@ -14,3 +14,7 @@ Added in Phase 4d (12 Dec 2026), after an audit found that `splits.json` leaks a
 
 - `splits_v2.json` (version 2): the same locked stress test; the development clips grouped by **continuous recording** (sessions of one block less than 3 minutes apart are merged: 7 recordings, R01–R07) and one fold per recording, **leave one recording out**, no validation set (`"validation": false`). The fold assignment is the same for every seed. It lists each recording's sessions, class and clip count under `recordings`, and every clip's recording under `groups`. Built by `shoplift_core.data.splits.make_recording_splits(clips, stress)`. `splits.json` is kept unchanged for the 4a–4c results.
 
+Added in Phase 4e (12 Dec 2026), after a check found that leave-one-recording-out scores mix models whose outputs are shifted by the training class mix:
+
+- `splits_v3.json` (version 3): the same recordings and stress test as `splits_v2.json`, but every test fold is **one normal + one shoplifting unit** (normal: R01, R02, R03+R06; shoplifting: R04, R05, R07), so ROC-AUC is computed inside each fold on one model's predictions. Seed s is pairing s (normal i with shoplifting (i + s) mod 3), so over seeds 0–2 every pair is tested exactly once: 9 folds. No validation set (`"validation": false`, `"test_has_both_classes": true`); the pairs are listed under `pairs`. Built by `shoplift_core.data.splits.make_paired_splits(v2, normal_units, shop_units)`.
+

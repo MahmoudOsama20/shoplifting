@@ -52,3 +52,14 @@ def test_pooled_without_validation_and_recording_table():
     assert out["session_auc"] == 1.0
     tab = recording_table(preds, recs)
     assert list(tab["recording"]) == ["R0", "R1"] and (tab["correct_mean"] == 1.0).all()
+
+
+def test_fold_table():
+    from shoplift_core.metrics import fold_table
+    splits = {"pairs": {"0": {"0": {"normal": ["R01"], "shoplifting": ["R04"]}, "1": {"normal": ["R02"], "shoplifting": ["R05"]}}}}
+    results = pd.DataFrame({"model": "r2plus1d", "view": "tube / gray", "seed": 0, "fold": [0, 1],
+                            "roc_auc": [0.8, 0.6], "balanced_accuracy": [0.7, 0.55], "f1": [0.7, 0.5]})
+    per_fold, summary = fold_table(results, splits)
+    assert list(per_fold["pair"]) == ["R01 | R04", "R02 | R05"]
+    r = summary.iloc[0]
+    assert r["auc_mean"] == 0.7 and r["folds_above_0.5"] == 2 and r["ci95_low"] < 0.7 < r["ci95_high"]

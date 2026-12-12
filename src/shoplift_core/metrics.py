@@ -118,3 +118,34 @@ def recording_table(preds: pd.DataFrame, groups: pd.Series, by=("model", "view")
         label=("label", "first"), clips=("clips", "first"), correct_mean=("correct", "mean"),
         correct_std=("correct", "std"), mean_logit=("logit", "mean")).round(3)
     return out.reset_index()
+
+
+def fold_table(results: pd.DataFrame, splits: dict, by=("model", "view")) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Paired-recording folds (Phase 4e): ROC-AUC inside each test fold, one model each.
+
+    Returns (per_fold, summary). per_fold names the pair of each run; summary gives,
+    per model and view, the mean ± std of the fold ROC-AUCs, a 95% t-interval over the
+    folds, how many folds beat 0.5, and the mean balanced accuracy at logit 0.
+    """
+    from scipy import stats
+
+    by = list(by)
+    r = results.copy()
+
+    def pair(row):
+        pr = splits.get("pairs", {}).get(str(int(row["seed"])), {}).get(str(int(row["fold"])))
+        return f"{'+'.join(pr['normal'])} | {'+'.join(pr['shoplifting'])}" if pr else ""
+
+    r["pair"] = r.apply(pair, axis=1)
+    per_fold = r[by + ["seed", "fold", "pair", "roc_auc", "balanced_accuracy", "f1"]].round(3)
+    rows = []
+    for key, g in r.groupby(by, sort=False):
+        key = key if isinstance(key, tuple) else (key,)
+        a = g["roc_auc"].dropna().to_numpy()
+        half = stats.t.ppf(0.975, len(a) - 1) * a.std(ddof=1) / np.sqrt(len(a)) if len(a) > 1 else float("nan")
+        rows.append({**dict(zip(by, key)), "folds": len(a), "auc_mean": round(a.mean(), 3),
+                     "auc_std": round(a.std(ddof=1), 3) if len(a) > 1 else float("nan"),
+                     "ci95_low": round(a.mean() - half, 3), "ci95_high": round(a.mean() + half, 3),
+                     "folds_above_0.5": int((a > 0.5).sum()),
+                     "balanced_accuracy_mean": round(g["balanced_accuracy"].mean(), 3)})
+    return per_fold, pd.DataFrame(rows)

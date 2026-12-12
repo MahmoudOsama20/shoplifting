@@ -9,8 +9,8 @@ The data is the *Shop DataSet*: 855 MP4 files from one fixed camera in one shop,
 - [x] **Phase 1 – Setup**: repository, data index, video reader, GPU smoke test (passed on Kaggle: 2× T4, PyTorch 2.11, CUDA 13.0)
 - [x] **Phase 2 – Data audit**: exact copies, clock OCR, sessions and time blocks, locked stress test, frozen folds, shortcut baselines
 - [x] **Phase 3 – Person tubes and clip cache**: session backgrounds, person tubes, 5 fps cache, sampling, augmentation
-- [x] **Phase 4 – Track A**: R(2+1)D 3D CNN, CNN + BiGRU, video transformer, from scratch on the tubes. 4a: the tube models learned where the person stands. 4b: background masked; the transformer fails from scratch. 4c: grayscale best, colour unstable. Audit (12 Dec): the 4a–4c folds leaked actors between neighbouring 10-minute sessions, so those numbers are too high. **4d, the honest result (leave one recording out, 3 seeds): R(2+1)D on the grayscale person, pooled ROC-AUC 0.69 (95% 0.53–0.81)**; in colour 0.35 (below chance: it learns the actors' clothes, which point the wrong way in unseen recordings); silhouette 0.59 (0.42–0.69, not clearly above chance). From scratch, about 7 recordings give only a weak theft signal.
-- [ ] **Phase 5 – Track B** (next): person tubes, pretrained video encoder, pose stream, fusion. Target to beat: 0.69 pooled (Phase 4d, `splits_v2.json`)
+- [ ] **Phase 4 – Track A**: R(2+1)D 3D CNN, CNN + BiGRU, video transformer, from scratch on the tubes. 4a: the tube models learned where the person stands. 4b: background masked; the transformer fails from scratch. 4c: grayscale best, colour unstable. Audit (12 Dec): the 4a–4c folds leaked actors between neighbouring 10-minute sessions, so those numbers are too high. **4d, the honest result (leave one recording out, 3 seeds): R(2+1)D on the grayscale person, pooled ROC-AUC 0.69 (95% 0.53–0.81)**; in colour 0.35 (below chance: it learns the actors' clothes, which point the wrong way in unseen recordings); silhouette 0.59 (0.42–0.69, not clearly above chance). **Check (12 Dec): the 4d scores are not reliable either** — each held-out recording was one class, so ROC-AUC compared 7 different models whose scores were shifted by the training class mix (the held-out class decided it); the per-model average alone gave 0.93 on gray. 4e (`data/splits_v3.json`: each test fold = one normal + one shoplifting recording, ROC-AUC inside each fold, 9 folds) ready to run.
+- [ ] **Phase 5 – Track B** (next): person tubes, pretrained video encoder, pose stream, fusion. Target to beat: the Phase 4e result (`splits_v3.json`)
 - [ ] Phase 6 – Final test on the locked stress test
 - [ ] Phase 7 – Django deployment and report
 
@@ -72,7 +72,7 @@ set SHOPLIFT_DATA_ROOT=E:\Cellula Technologies\P3\Shop DataSet      # Windows (c
 - Never commit videos, caches or weights (see `.gitignore`).
 - Always use `unique_clips(build_index(root))`, never the raw file list.
 - Every frame goes through `mask_overlays` (clock and camera label) before any model sees it.
-- Every evaluation from Phase 4d on uses `data/splits_v2.json`: leave one continuous recording out, never random, never by 10-minute session. The stress test (the same in both files) is used once, in Phase 6.
+- Every evaluation from Phase 4e on uses `data/splits_v3.json`: each test fold is one whole normal recording plus one whole shoplifting recording, scored inside the fold; never random, never by 10-minute session. The stress test (the same in both files) is used once, in Phase 6.
 - Every results table shows the shortcut baselines (time of day, empty shop, clothing colours) beside the model.
 
 ## Layout

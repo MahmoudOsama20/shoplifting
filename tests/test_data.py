@@ -100,3 +100,24 @@ def test_recording_splits():
     assert sp["folds"]["0"] == sp["folds"]["2"]
     parts = get_fold(sp, 1, 0)
     assert parts["val"] == [] and set(parts["test"]) == {f"S{s}_{i}.mp4" for s in (1, 2) for i in range(3)}
+
+
+def test_paired_splits():
+    import pytest
+    from shoplift_core.data.splits import get_fold, make_paired_splits
+
+    recs = {"A": 0, "B": 0, "C": 0, "X": 1, "Y": 1}
+    v2 = {"recordings": {r: {"label": l, "fold": i, "clips": 2, "sessions": []} for i, (r, l) in enumerate(recs.items())},
+          "groups": {f"{r}_{i}.mp4": r for r in recs for i in range(2)}, "stress_test": ["s.mp4"], "settings": {}}
+    v3 = make_paired_splits(v2, [["A"], ["B", "C"]], [["X"], ["Y"]])
+    assert v3["n_splits"] == 2 and v3["test_has_both_classes"] and v3["validation"] is False
+    tested = set()
+    for s in (0, 1):
+        for k in (0, 1):
+            test = get_fold(v3, s, k)["test"]
+            labels = {recs[t.split("_")[0]] for t in test}
+            assert labels == {0, 1}                      # both classes in every test fold
+            tested.add((v3["pairs"][str(s)][str(k)]["normal"][0], v3["pairs"][str(s)][str(k)]["shoplifting"][0]))
+    assert tested == {("A", "X"), ("A", "Y"), ("B", "X"), ("B", "Y")}   # every pair once
+    with pytest.raises(ValueError):
+        make_paired_splits(v2, [["A"], ["X"]], [["B"], ["Y"]])         # wrong class
