@@ -144,3 +144,32 @@ def test_cached_dataset_backgrounds(tmp_path):
         CachedClipDataset(cache, rels, background="silhouette", probe="swap")
     ctx = CachedClipDataset(cache, rels, view="context", train=True)
     assert ctx[0][0].shape == (3, 16, 112, 136)
+
+
+def test_train_without_validation(tmp_path):
+    """Leave-one-recording-out (Phase 4d): no validation set, fixed epochs, threshold 0."""
+    pytest.importorskip("torch")
+    import json
+    from shoplift_core.train import RunConfig, run
+
+    root = tmp_path / "data"
+    (root / "a").mkdir(parents=True)
+    rels, rows = [], []
+    for i, (label, x, col) in enumerate(((0, 100, (0, 0, 255)), (0, 120, (0, 0, 200)), (1, 300, (255, 0, 0)),
+                                         (1, 320, (200, 0, 0)))):
+        write_video(root / "a" / f"c{i}.mp4", n=40, start_x=x, colour=col)
+        rels.append(f"a/c{i}.mp4")
+        rows.append({"rel_path": rels[-1], "clip_id": f"c{i}", "label": label,
+                     "label_name": ["normal", "shoplifting"][label], "session": f"S{i}", "block": f"B{label}",
+                     "split": "dev", "frames_decoded": 40, "fps": 25.0})
+    build_cache(pd.DataFrame(rows), root, tmp_path / "cache", workers=1)
+    write_meta(tmp_path / "cache", normalisation={})
+    splits = {"version": 2, "n_splits": 2, "validation": False, "group_by": "recording", "stress_test": [],
+              "folds": {"0": {rels[0]: 0, rels[2]: 0, rels[1]: 1, rels[3]: 1}}}
+    (tmp_path / "splits.json").write_text(json.dumps(splits))
+    cfg = RunConfig(model="r2plus1d", background="gray", epochs=2, batch_size=2, num_workers=0, eval_every=1,
+                    model_kwargs={})
+    res = run(cfg, tmp_path / "cache", tmp_path / "splits.json", tmp_path / "runs", device="cpu")
+    assert res["threshold"] == 0.0 and res["epochs_run"] == 2 and res["best_epoch"] == 2
+    pred = pd.read_csv(tmp_path / "runs" / cfg.name / "predictions.csv")
+    assert set(pred["role"]) == {"test"} and len(pred) == 2

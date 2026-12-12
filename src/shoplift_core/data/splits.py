@@ -1,9 +1,18 @@
-"""Frozen evaluation splits: a locked stress test plus grouped, stratified folds.
+"""Frozen evaluation splits: a locked stress test plus grouped folds.
 
-splits.json is written once in Phase 2, committed, and only read afterwards.
+splits.json (version 1) is written once in Phase 2, committed, and only read afterwards.
 For seed s and fold k:  test = fold k,  validation = fold (k + 1) % n_splits,
-train = every other development clip. The stress test is never used before
-the final evaluation (Phase 6).
+train = every other development clip.
+
+splits_v2.json (version 2, Phase 4d) fixes a leak in version 1: Phase 2 cut every
+continuous recording into 10-minute sessions, and neighbouring pieces of one recording
+(same actors, outfits and light, seconds apart) landed in different folds. Version 2
+groups by *recording* (sessions less than `gap_s` apart in the same block are merged)
+and uses leave-one-recording-out: test = recording k, no validation set, train = the
+other recordings. The fold assignment is the same for every seed; the seeds only change
+the training randomness.
+
+Both versions share the same locked stress test, never used before Phase 6.
 """
 
 from __future__ import annotations
@@ -45,6 +54,45 @@ def make_splits(clips: pd.DataFrame, stress_mask: pd.Series, group_col: str = "s
     }
 
 
+PROTOCOL_V2 = "leave one recording out: test = fold k, no validation, train = the other folds"
+
+
+def recordings(clips: pd.DataFrame, gap_s: float = 180.0) -> pd.Series:
+    """rel_path -> recording id ('R01', ...): sessions of one block less than gap_s apart are one recording."""
+    ss = (clips.groupby("session").agg(block=("block", "first"), start=("start_s", "min"), end=("end_s", "max"))
+          .sort_values("start"))
+    new = ~((ss["block"] == ss["block"].shift()) & ((ss["start"] - ss["end"].shift()) < gap_s))
+    rec = pd.Series([f"R{i:02d}" for i in new.cumsum()], index=ss.index)
+    return clips.set_index("rel_path")["session"].map(rec)
+
+
+def make_recording_splits(clips: pd.DataFrame, stress: list[str], gap_s: float = 180.0, seeds=(0, 1, 2)) -> dict:
+    """Version 2: one fold per development recording (leave-one-recording-out), no validation."""
+    stress = set(stress)
+    dev = clips[~clips["rel_path"].isin(stress)]
+    rec = recordings(dev, gap_s)
+    order = (dev.assign(rec=dev["rel_path"].map(rec)).groupby("rec")["start_s"].min().sort_values().index)
+    fold_of = {r: k for k, r in enumerate(order)}
+    assignment = {rel: fold_of[r] for rel, r in rec.items()}
+    return {
+        "version": 2,
+        "created": dt.date.today().isoformat(),
+        "group_by": "recording",
+        "n_splits": len(order),
+        "validation": False,
+        "seeds": [int(s) for s in seeds],
+        "protocol": PROTOCOL_V2,
+        "settings": {"recording_gap_s": gap_s},
+        "recordings": {r: {"fold": fold_of[r], "label": int(dev.loc[dev["rel_path"].map(rec) == r, "label"].iloc[0]),
+                           "clips": int((rec == r).sum()),
+                           "sessions": sorted(dev.loc[dev["rel_path"].map(rec) == r, "session"].unique().tolist())}
+                       for r in order},
+        "groups": {rel: r for rel, r in rec.items()},
+        "stress_test": sorted(stress),
+        "folds": {str(s): assignment for s in seeds},
+    }
+
+
 def save_splits(splits: dict, path: str | Path) -> None:
     Path(path).write_text(json.dumps(splits, indent=1, sort_keys=False))
 
@@ -57,7 +105,7 @@ def get_fold(splits: dict, seed: int, k: int) -> dict[str, list[str]]:
     """rel_paths of train / val / test for one fold of one seed."""
     n = splits["n_splits"]
     assignment = splits["folds"][str(seed)]
-    val_k = (k + 1) % n
+    val_k = (k + 1) % n if splits.get("validation", True) else None
     out = {"train": [], "val": [], "test": []}
     for rel, fold in assignment.items():
         out["test" if fold == k else "val" if fold == val_k else "train"].append(rel)
@@ -67,7 +115,8 @@ def get_fold(splits: dict, seed: int, k: int) -> dict[str, list[str]]:
 def fold_summary(splits: dict, clips: pd.DataFrame, seed: int = 0) -> pd.DataFrame:
     """Clips, normal / shoplifting counts and groups per fold, to check the balance."""
     label = clips.set_index("rel_path")["label"]
-    group = clips.set_index("rel_path")[splits["group_by"]]
+    group = (pd.Series(splits["groups"]) if "groups" in splits else clips.set_index("rel_path")[splits["group_by"]])
+    group = group.reindex(clips["rel_path"]).fillna(clips.set_index("rel_path")["session"])
     rows = []
     assignment = pd.Series(splits["folds"][str(seed)])
     for k in range(splits["n_splits"]):

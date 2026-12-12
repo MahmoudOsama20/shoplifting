@@ -9,8 +9,8 @@ The data is the *Shop DataSet*: 855 MP4 files from one fixed camera in one shop,
 - [x] **Phase 1 – Setup**: repository, data index, video reader, GPU smoke test (passed on Kaggle: 2× T4, PyTorch 2.11, CUDA 13.0)
 - [x] **Phase 2 – Data audit**: exact copies, clock OCR, sessions and time blocks, locked stress test, frozen folds, shortcut baselines
 - [x] **Phase 3 – Person tubes and clip cache**: session backgrounds, person tubes, 5 fps cache, sampling, augmentation
-- [x] **Phase 4 – Track A**: R(2+1)D 3D CNN, CNN + BiGRU, video transformer, from scratch on the tubes. 4a: the tube models learned where the person stands. 4b: background masked; R(2+1)D best, the transformer fails from scratch. 4c (3 seeds, pooled over folds): **R(2+1)D on the grayscale person is the Track A model, ROC-AUC 0.76 (95% 0.65–0.85)**; in colour it is unstable (0.63, one seed below chance: clothing), as a bare silhouette 0.64 (0.49–0.75): some movement signal, part appearance
-- [ ] **Phase 5 – Track B** (next): person tubes, pretrained video encoder, pose stream, fusion. Target to beat: 0.76 pooled
+- [ ] **Phase 4 – Track A**: R(2+1)D 3D CNN, CNN + BiGRU, video transformer, from scratch on the tubes. 4a: the tube models learned where the person stands. 4b: background masked; R(2+1)D best, the transformer fails from scratch. 4c: grayscale person best (0.76 pooled), colour unstable. **Audit (12 Dec): the 4a–4c folds leak** — Phase 2 cut each continuous recording into 10-minute sessions and neighbouring pieces (same actors, seconds apart) went to different folds; a test session scored +0.27 when its neighbour was in training and 0.00 when not (p = 0.002), so 4a–4c are too optimistic. 4d (`data/splits_v2.json`: leave one recording out, 7 recordings, no validation, 30 fixed epochs) ready to run
+- [ ] **Phase 5 – Track B** (next): person tubes, pretrained video encoder, pose stream, fusion. Target to beat: the Phase 4d result (on `splits_v2.json`)
 - [ ] Phase 6 – Final test on the locked stress test
 - [ ] Phase 7 – Django deployment and report
 
@@ -72,7 +72,7 @@ set SHOPLIFT_DATA_ROOT=E:\Cellula Technologies\P3\Shop DataSet      # Windows (c
 - Never commit videos, caches or weights (see `.gitignore`).
 - Always use `unique_clips(build_index(root))`, never the raw file list.
 - Every frame goes through `mask_overlays` (clock and camera label) before any model sees it.
-- Every evaluation uses the folds in `data/splits.json`: grouped by recording session, never random. The stress test in it is used once, in Phase 6.
+- Every evaluation from Phase 4d on uses `data/splits_v2.json`: leave one continuous recording out, never random, never by 10-minute session. The stress test (the same in both files) is used once, in Phase 6.
 - Every results table shows the shortcut baselines (time of day, empty shop, clothing colours) beside the model.
 
 ## Layout

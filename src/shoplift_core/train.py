@@ -11,6 +11,10 @@ After training, on the test fold (fold k): ROC-AUC, balanced accuracy, F1 at the
 threshold chosen on validation, and two shortcut probes (see CachedClipDataset):
 the empty shop seen through the person tube, and the person on an other-class shop.
 
+Without a validation set (splits_v2.json, Phase 4d: leave-one-recording-out) the
+model trains for exactly `epochs` epochs, the last checkpoint is kept and the clip
+threshold is logit 0 (the class-weighted loss centres the two classes on it).
+
 Usage (one process per GPU; finished runs are skipped, so a cut session resumes):
     python -m shoplift_core.train --cache CACHE --splits data/splits.json --out runs \
         --model r2plus1d --view tube --seeds 0 --folds 0 1 2 3 4
@@ -126,7 +130,8 @@ def run(cfg: RunConfig, cache_dir: str | Path, splits_path: str | Path, out_dir:
 
     kw = {"view": cfg.view, "t": cfg.t, "background": cfg.background}
     train_ds = CachedClipDataset(cache, parts["train"], train=True, bg_swap_p=cfg.bg_swap_p, **kw)
-    val_ds = CachedClipDataset(cache, parts["val"], train=False, **kw)
+    has_val = len(parts["val"]) > 0
+    val_ds = CachedClipDataset(cache, parts["val"], train=False, **kw) if has_val else None
     test_ds = CachedClipDataset(cache, parts["test"], train=False, **kw)
     loader = DataLoader(train_ds, batch_size=cfg.batch_size, shuffle=True, drop_last=True,
                         num_workers=cfg.num_workers, pin_memory=device.type == "cuda",
@@ -172,7 +177,10 @@ def run(cfg: RunConfig, cache_dir: str | Path, splits_path: str | Path, out_dir:
             losses.append(loss.item())
         row = {"epoch": epoch + 1, "train_loss": float(np.mean(losses)), "lr": scheduler.get_last_lr()[0],
                "seconds": round(time.time() - t_start, 1)}
-        if (epoch + 1) % cfg.eval_every == 0 or epoch + 1 == cfg.epochs:
+        if not has_val:
+            if (epoch + 1) % cfg.eval_every == 0 or epoch + 1 == cfg.epochs:
+                print(f"[{cfg.name}] epoch {epoch + 1:3d} loss {row['train_loss']:.3f} {row['seconds']:.0f}s", flush=True)
+        elif (epoch + 1) % cfg.eval_every == 0 or epoch + 1 == cfg.epochs:
             z = predict(model, val_ds, device, num_workers=cfg.num_workers)
             yv = val_ds.labels
             row["val_auc"] = binary_metrics(yv, z)["roc_auc"]
@@ -190,18 +198,24 @@ def run(cfg: RunConfig, cache_dir: str | Path, splits_path: str | Path, out_dir:
             break
     pd.DataFrame(history).to_csv(out / "history.csv", index=False)
 
-    model.load_state_dict(torch.load(out / "best.pt", map_location=device))
-    z_val = predict(model, val_ds, device, num_workers=cfg.num_workers)
+    if has_val:
+        model.load_state_dict(torch.load(out / "best.pt", map_location=device))
+        z_val = predict(model, val_ds, device, num_workers=cfg.num_workers)
+        threshold = choose_threshold(val_ds.labels, z_val)
+    else:                                            # fixed epochs: keep the last weights
+        torch.save(model.state_dict(), out / "best.pt")
+        best["epoch"] = len(history)
+        z_val, threshold = None, 0.0
     z_test = predict(model, test_ds, device, num_workers=cfg.num_workers)
-    threshold = choose_threshold(val_ds.labels, z_val)
     result = {"run": cfg.name, "model": cfg.model, "view": cfg.view, "background": cfg.background,
               "seed": cfg.seed, "fold": cfg.fold,
               "parameters": count_parameters(model), "best_epoch": best["epoch"], "epochs_run": len(history),
               "minutes": round((time.time() - t_start) / 60, 1), "threshold": threshold,
-              "val_auc": binary_metrics(val_ds.labels, z_val)["roc_auc"],
+              "val_auc": binary_metrics(val_ds.labels, z_val)["roc_auc"] if has_val else float("nan"),
               **binary_metrics(test_ds.labels, z_test, threshold)}
     preds = [pd.DataFrame({"rel_path": ds.rel_paths, "label": ds.labels.astype(int), "logit": z, "role": role,
-                           "probe": "none"}) for ds, z, role in ((val_ds, z_val, "val"), (test_ds, z_test, "test"))]
+                           "probe": "none"}) for ds, z, role in ((val_ds, z_val, "val"), (test_ds, z_test, "test"))
+             if ds is not None]
     if cfg.view == "tube" and cfg.background not in PERSON_ONLY:
         for probe in ("background", "swap"):
             ds = CachedClipDataset(cache, parts["test"], train=False, probe=probe, **kw)

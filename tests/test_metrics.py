@@ -37,3 +37,18 @@ def test_pooled_summary():
     r = out.iloc[0]
     assert r["seeds"] == 2 and r["clips"] == 40 and r["sessions"] == 10
     assert r["pooled_auc_mean"] > 0.9 and r["ci95_low"] <= r["seed_avg_auc"] <= r["ci95_high"]
+
+
+def test_pooled_without_validation_and_recording_table():
+    from shoplift_core.metrics import pooled_summary, recording_table
+    rows = [{"model": "a", "view": "tube / gray", "seed": s, "rel_path": f"c{i}", "label": int(i >= 10),
+             "logit": (1.0 if i >= 10 else -1.0) + 0.1 * s, "role": "test", "probe": "none"}
+            for s in (0, 1) for i in range(20)]
+    preds = pd.DataFrame(rows)
+    sessions = pd.Series({f"c{i}": f"S{i // 5}" for i in range(20)})
+    recs = pd.Series({f"c{i}": f"R{i // 10}" for i in range(20)})
+    out = pooled_summary(preds, sessions, n_boot=20, groups=recs).iloc[0]
+    assert out["pooled_auc_mean"] == 1.0 and out["balanced_accuracy_mean"] == 1.0 and out["groups"] == 2
+    assert out["session_auc"] == 1.0
+    tab = recording_table(preds, recs)
+    assert list(tab["recording"]) == ["R0", "R1"] and (tab["correct_mean"] == 1.0).all()

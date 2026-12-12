@@ -79,3 +79,24 @@ def test_sampling_indices():
     for n in (150, 300, 525, 7):
         seg = segment_indices(n, 16, rng)
         assert len(seg) == 16 and seg.min() >= 0 and seg.max() < n and np.all(np.diff(seg) >= 0)
+
+
+def test_recording_splits():
+    import pandas as pd
+    from shoplift_core.data.splits import get_fold, make_recording_splits, recordings
+
+    # S1 and S2 are one recording (10 s apart), S3 starts after a 10-minute pause, S4 is another class
+    rows = []
+    for sess, block, label, start in (("S1", "B1", 0, 0), ("S2", "B1", 0, 420), ("S3", "B1", 0, 1800),
+                                      ("S4", "B2", 1, 3000), ("S5", "B2", 1, 3420)):
+        for i in range(3):
+            rows.append({"rel_path": f"{sess}_{i}.mp4", "session": sess, "block": block, "label": label,
+                         "start_s": start + 200 * i, "end_s": start + 200 * i + 12})
+    clips = pd.DataFrame(rows)
+    rec = recordings(clips)
+    assert rec["S1_0.mp4"] == rec["S2_2.mp4"] != rec["S3_0.mp4"] and rec["S4_0.mp4"] == rec["S5_1.mp4"]
+    sp = make_recording_splits(clips, stress=["S3_2.mp4"])
+    assert sp["n_splits"] == 3 and sp["validation"] is False and "S3_2.mp4" not in sp["folds"]["0"]
+    assert sp["folds"]["0"] == sp["folds"]["2"]
+    parts = get_fold(sp, 1, 0)
+    assert parts["val"] == [] and set(parts["test"]) == {f"S{s}_{i}.mp4" for s in (1, 2) for i in range(3)}

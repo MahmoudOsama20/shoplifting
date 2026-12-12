@@ -304,21 +304,54 @@ def plot_fold_auc(results: pd.DataFrame, baselines: dict, path: str | Path | Non
     return fig
 
 
-def plot_histories(histories: dict, path: str | Path | None = None):
-    """Validation ROC-AUC over epochs: one panel per model, one line per fold."""
+def plot_histories(histories: dict, path: str | Path | None = None, metric: str = "val_auc"):
+    """Validation ROC-AUC (or `metric`, e.g. train_loss) over epochs: one panel per model, one line per fold."""
     import matplotlib.pyplot as plt
 
     models = list(histories)
     fig, axes = plt.subplots(1, len(models), figsize=(4.2 * len(models), 3.2), sharey=True, squeeze=False)
     for ax, m in zip(axes[0], models):
         for h in histories[m]:
-            h = h.dropna(subset=["val_auc"])
-            ax.plot(h["epoch"], h["val_auc"], color=MODEL_COLORS.get(m.split(" ")[0], "#666666"), alpha=0.6, linewidth=1.5)
+            if metric not in h:
+                continue
+            h = h.dropna(subset=[metric])
+            ax.plot(h["epoch"], h[metric], color=MODEL_COLORS.get(m.split(" ")[0], "#666666"), alpha=0.6, linewidth=1.5)
         ax.set_title(m, loc="left", fontsize=10, color=INK)
         ax.set_xlabel("epoch", color=QUIET)
         _style(ax)
         ax.grid(axis="y", color=GRID, linewidth=0.8)
-    axes[0][0].set_ylabel("validation ROC-AUC", color=QUIET)
+    axes[0][0].set_ylabel({"val_auc": "validation ROC-AUC", "train_loss": "training loss"}.get(metric, metric), color=QUIET)
+    fig.tight_layout()
+    if path:
+        fig.savefig(path, dpi=150)
+    return fig
+
+
+def plot_recordings(table: pd.DataFrame, path: str | Path | None = None):
+    """Leave-one-recording-out: share of each held-out recording's clips classified right,
+    one row per recording, one marker per model and view; 0.5 dashed."""
+    import matplotlib.pyplot as plt
+
+    recs = list(dict.fromkeys(table["recording"]))
+    keys = list(dict.fromkeys(zip(table["model"], table["view"])))
+    fig, ax = plt.subplots(figsize=(9, 0.55 * len(recs) + 1.6))
+    palette = ["#2f6db5", "#c0582c", "#3a8a4f", "#8a5ab0", "#9a8a2a"]
+    for j, (m, v) in enumerate(keys):
+        g = table[(table["model"] == m) & (table["view"] == v)].set_index("recording")
+        ys = [len(recs) - 1 - recs.index(r) + (j - (len(keys) - 1) / 2) * 0.18 for r in g.index]
+        ax.errorbar(g["correct_mean"], ys, xerr=g["correct_std"].fillna(0), fmt="o", color=palette[j % len(palette)],
+                    markersize=6, capsize=2, linewidth=1, label=f"{MODEL_NAMES.get(m, m)} · {v}")
+    names = []
+    for r in recs:
+        row = table[table["recording"] == r].iloc[0]
+        names.append(f"{r} · {'shoplifting' if row['label'] == 1 else 'normal'} · {int(row['clips'])} clips")
+    ax.axvline(0.5, color=QUIET, linestyle=(0, (3, 3)), linewidth=1)
+    ax.set_yticks(range(len(recs)), names[::-1])
+    ax.set_xlim(-0.02, 1.02)
+    ax.set_xlabel("share of the held-out recording's clips classified right (logit > 0), mean ± std over seeds", color=QUIET)
+    ax.set_title("Leave one recording out: each recording never seen in training", loc="left", fontsize=12, color=INK)
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    _style(ax)
     fig.tight_layout()
     if path:
         fig.savefig(path, dpi=150)

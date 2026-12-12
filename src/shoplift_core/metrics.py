@@ -47,7 +47,7 @@ def summarize_runs(results: pd.DataFrame, by=("model", "view", "background"),
 
 
 def pooled_summary(preds: pd.DataFrame, sessions: pd.Series, by=("model", "view"), n_boot: int = 1000,
-                   seed: int = 0) -> pd.DataFrame:
+                   seed: int = 0, groups: pd.Series | None = None) -> pd.DataFrame:
     """Out-of-fold results pooled over the 5 test folds (Phase 4c onwards).
 
     A test fold holds only 5-6 recording sessions, so per-fold ROC-AUC swings by
@@ -58,12 +58,15 @@ def pooled_summary(preds: pd.DataFrame, sessions: pd.Series, by=("model", "view"
            role, probe, plus the `by` columns.
     sessions: rel_path -> recording session, for the bootstrap.
     Per seed: pooled ROC-AUC, and balanced accuracy / F1 at the threshold chosen on
-    the pooled validation predictions. Across seeds: mean ± std, and a 95% interval
-    from resampling whole sessions on the seed-averaged clip logits.
+    the pooled validation predictions (logit 0 when there is no validation set, as in
+    the leave-one-recording-out splits of Phase 4d). Across seeds: mean ± std, a 95%
+    interval from resampling whole groups (`groups`, default the sessions) on the
+    seed-averaged clip logits, and `session_auc`: ROC-AUC of the mean logit per session.
     """
     by = list(by)
     p = preds[preds["probe"] == "none"].copy()
     p["session"] = p["rel_path"].map(sessions)
+    p["group"] = p["rel_path"].map(groups) if groups is not None else p["session"]
     rng = np.random.default_rng(seed)
     rows = []
     for key, g in p.groupby(by, sort=False):
@@ -71,23 +74,47 @@ def pooled_summary(preds: pd.DataFrame, sessions: pd.Series, by=("model", "view"
         per_seed = []
         for s, gs in g.groupby("seed"):
             test, val = gs[gs["role"] == "test"], gs[gs["role"] == "val"]
-            thr = choose_threshold(val["label"], val["logit"])
+            thr = choose_threshold(val["label"], val["logit"]) if len(val) else 0.0
             m = binary_metrics(test["label"], test["logit"], thr)
             per_seed.append({"seed": s, "auc": m["roc_auc"], "bal": m["balanced_accuracy"], "f1": m["f1"]})
         ps = pd.DataFrame(per_seed)
         clip = (g[g["role"] == "test"].groupby("rel_path")
-                .agg(label=("label", "first"), logit=("logit", "mean"), session=("session", "first")))
-        groups = [d for _, d in clip.groupby("session")]
+                .agg(label=("label", "first"), logit=("logit", "mean"), session=("session", "first"),
+                     group=("group", "first")))
+        per_session = clip.groupby("session").agg(label=("label", "first"), logit=("logit", "mean"))
+        boot_groups = [d for _, d in clip.groupby("group")]
         boots = []
         for _ in range(n_boot):
-            b = pd.concat([groups[i] for i in rng.integers(0, len(groups), len(groups))])
+            b = pd.concat([boot_groups[i] for i in rng.integers(0, len(boot_groups), len(boot_groups))])
             if b["label"].nunique() == 2:
                 boots.append(roc_auc_score(b["label"], b["logit"]))
-        rows.append({**dict(zip(by, key)), "seeds": len(ps), "clips": len(clip), "sessions": len(groups),
+        rows.append({**dict(zip(by, key)), "seeds": len(ps), "clips": len(clip), "sessions": len(per_session),
+                     "groups": len(boot_groups),
                      "pooled_auc_mean": round(ps["auc"].mean(), 3),
                      "pooled_auc_std": round(ps["auc"].std(ddof=1), 3) if len(ps) > 1 else float("nan"),
                      "seed_avg_auc": round(roc_auc_score(clip["label"], clip["logit"]), 3),
+                     "session_auc": round(roc_auc_score(per_session["label"], per_session["logit"]), 3),
                      "ci95_low": round(float(np.percentile(boots, 2.5)), 3),
                      "ci95_high": round(float(np.percentile(boots, 97.5)), 3),
                      "balanced_accuracy_mean": round(ps["bal"].mean(), 3), "f1_mean": round(ps["f1"].mean(), 3)})
     return pd.DataFrame(rows)
+
+
+def recording_table(preds: pd.DataFrame, groups: pd.Series, by=("model", "view"), threshold: float = 0.0) -> pd.DataFrame:
+    """Leave-one-recording-out: one row per model, view and held-out recording.
+
+    Each recording holds one class only, so its own ROC-AUC does not exist; what it
+    shows is how often its clips land on the right side of the threshold (`correct`,
+    mean ± std over seeds) and the mean logit. A model that only works on some
+    recordings shows it here even when the pooled ROC-AUC looks fine.
+    """
+    by = list(by)
+    t = preds[(preds["probe"] == "none") & (preds["role"] == "test")].copy()
+    t["recording"] = t["rel_path"].map(groups)
+    t["correct"] = ((t["logit"] > threshold).astype(int) == t["label"]).astype(float)
+    per_seed = t.groupby(by + ["recording", "seed"]).agg(label=("label", "first"), clips=("rel_path", "size"),
+                                                         correct=("correct", "mean"), logit=("logit", "mean"))
+    out = per_seed.groupby(by + ["recording"]).agg(
+        label=("label", "first"), clips=("clips", "first"), correct_mean=("correct", "mean"),
+        correct_std=("correct", "std"), mean_logit=("logit", "mean")).round(3)
+    return out.reset_index()
