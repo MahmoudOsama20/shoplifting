@@ -1,0 +1,23 @@
+{
+  "locked": "2026-12-12",
+  "rule": "Chosen from the Phase 5 development results only, before any stress-test prediction exists. Each model is trained once on all 485 development clips and scored once on the 152 stress-test clips. Nothing is tuned, added or dropped after the stress test is read.",
+  "seeds": [0, 1, 2],
+  "score": "mean of the 3 seeds' logits per clip; a fusion averages its members' seed-mean logits after standardising each over the stress clips (no labels used)",
+  "threshold": 0.0,
+  "epochs": {"attentive": 60, "posenet": 80, "r2plus1d": 30},
+  "primary": "fusion_videomae_pose",
+  "finalists": [
+    {"name": "fusion_videomae_pose", "members": [["videomae__gray", "attentive"], ["pose", "posenet"]],
+     "why": "best Phase 5 stream: 9-fold ROC-AUC 0.82, time-matched (R06) 0.66"},
+    {"name": "pose_posenet", "members": [["pose", "posenet"]],
+     "why": "skeleton only, cannot see shelves, clock or clothes: 9-fold 0.80, R06 0.62"},
+    {"name": "track_a_r2plus1d_gray", "members": [["r2plus1d", "gray"]],
+     "why": "Track A from scratch (Phase 4e): 9-fold 0.69, R06 0.57"}
+  ],
+  "controls": [
+    {"name": "clock_time", "members": [["clock_time", "linear"]], "expect": "at or below 0.5: the stress test puts shoplifting in the morning"},
+    {"name": "brightness", "members": [["brightness", "linear"]], "expect": "near or below 0.5"},
+    {"name": "videomae_shop", "members": [["videomae__shop", "linear"]], "expect": "near or below 0.5: the empty shop through the tube"}
+  ],
+  "success": "a finalist recognises theft beyond the time of day if its stress ROC-AUC is above 0.5 with the whole session-bootstrap interval above 0.5, while clock_time is at or below 0.5"
+}

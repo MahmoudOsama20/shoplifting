@@ -18,3 +18,8 @@ Added in Phase 4e (12 Dec 2026), after a check found that leave-one-recording-ou
 
 - `splits_v3.json` (version 3): the same recordings and stress test as `splits_v2.json`, but every test fold is **one normal + one shoplifting unit** (normal: R01, R02, R03+R06; shoplifting: R04, R05, R07), so ROC-AUC is computed inside each fold on one model's predictions. Seed s is pairing s (normal i with shoplifting (i + s) mod 3), so over seeds 0–2 every pair is tested exactly once: 9 folds. No validation set (`"validation": false`, `"test_has_both_classes": true`); the pairs are listed under `pairs`. Built by `shoplift_core.data.splits.make_paired_splits(v2, normal_units, shop_units)`.
 
+Added for Phase 6 (12 Dec 2026):
+
+- `phase6_finalists.json`: the locked plan for the stress test, written from the Phase 5 development results before any stress prediction existed: finalists (`fusion_videomae_pose` primary, `pose_posenet`, `track_a_r2plus1d_gray`), controls (`clock_time`, `brightness`, `videomae_shop`), seeds, epochs, how seed scores are combined, the threshold and the success rule. Never edited after the stress test is read.
+- `splits_final.json`: train on all 485 development clips (fold 1), test on the 152 stress clips (fold 0), no validation. Built by `shoplift_core.final.final_splits(splits_v3)`.
+

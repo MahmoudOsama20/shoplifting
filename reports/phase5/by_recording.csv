@@ -1,0 +1,20 @@
+stream,head,R01,R02,R03,R06 (afternoon: time-matched)
+fusion_videomae_pose,videomae__gray:attentive+pose:posenet,0.839,0.914,0.892,0.656
+pose,posenet,0.795,0.92,0.852,0.617
+pose,linear,0.788,0.786,0.65,0.584
+Track A R(2+1)D,gray (4e),0.736,0.748,0.617,0.572
+videomae__gray,attentive,0.81,0.766,0.86,0.571
+brightness,linear,0.593,0.625,0.619,0.561
+fusion_vjepa2_pose,vjepa2__gray:attentive+pose:posenet,0.817,0.914,0.884,0.532
+videomae__gray,linear,0.823,0.845,0.859,0.509
+videomae__rgb,attentive,0.799,0.749,0.872,0.468
+videomae__rgb,linear,0.8,0.798,0.859,0.465
+vjepa2__gray,attentive,0.764,0.808,0.856,0.364
+clock_time,linear,1.0,1.0,1.0,0.333
+videomae__shop,attentive,0.765,0.766,0.985,0.332
+vjepa2__rgb,attentive,0.683,0.746,0.89,0.293
+vjepa2__shop,attentive,0.759,0.737,0.851,0.27
+videomae__shop,linear,0.878,0.86,0.967,0.268
+vjepa2__gray,linear,0.753,0.811,0.856,0.259
+vjepa2__rgb,linear,0.673,0.725,0.885,0.241
+vjepa2__shop,linear,0.82,0.761,0.795,0.214
