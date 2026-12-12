@@ -1,0 +1,1082 @@
+{
+  "phase": "phase4d",
+  "commit": "87f7a68",
+  "plan": [
+    [
+      "r2plus1d",
+      "tube",
+      "mask"
+    ],
+    [
+      "r2plus1d",
+      "tube",
+      "gray"
+    ],
+    [
+      "r2plus1d",
+      "tube",
+      "silhouette"
+    ]
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "quick": false,
+  "benchmark": [
+    {
+      "model": "r2plus1d",
+      "view": "tube",
+      "background": "mask",
+      "sec_per_step": 1.747,
+      "steps_per_epoch": 24,
+      "epochs": 30,
+      "est_minutes_per_run": 24.1,
+      "parameters": 3598012,
+      "peak_gpu_mb": 1309,
+      "runs": 21,
+      "est_hours": 8.44
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube",
+      "background": "gray",
+      "sec_per_step": 1.136,
+      "steps_per_epoch": 24,
+      "epochs": 30,
+      "est_minutes_per_run": 15.7,
+      "parameters": 3598012,
+      "peak_gpu_mb": 1309,
+      "runs": 21,
+      "est_hours": 5.5
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube",
+      "background": "silhouette",
+      "sec_per_step": 0.705,
+      "steps_per_epoch": 24,
+      "epochs": 30,
+      "est_minutes_per_run": 9.7,
+      "parameters": 3598012,
+      "peak_gpu_mb": 1309,
+      "runs": 21,
+      "est_hours": 3.4
+    }
+  ],
+  "summary": [
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "background": "gray",
+      "runs": 21,
+      "roc_auc_mean": NaN,
+      "roc_auc_std": NaN,
+      "balanced_accuracy_mean": NaN,
+      "balanced_accuracy_std": NaN,
+      "f1_mean": 0.318,
+      "f1_std": 0.381
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "background": "mask",
+      "runs": 21,
+      "roc_auc_mean": NaN,
+      "roc_auc_std": NaN,
+      "balanced_accuracy_mean": NaN,
+      "balanced_accuracy_std": NaN,
+      "f1_mean": 0.18,
+      "f1_std": 0.235
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "background": "silhouette",
+      "runs": 21,
+      "roc_auc_mean": NaN,
+      "roc_auc_std": NaN,
+      "balanced_accuracy_mean": NaN,
+      "balanced_accuracy_std": NaN,
+      "f1_mean": 0.269,
+      "f1_std": 0.324
+    }
+  ],
+  "runs": [
+    {
+      "run": "r2plus1d-tube-gray-s0-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s0-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s0-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 7.8,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s0-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.8,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.6829268292682927
+    },
+    {
+      "run": "r2plus1d-tube-gray-s0-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.8,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.8235294117647058
+    },
+    {
+      "run": "r2plus1d-tube-gray-s0-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 7.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s0-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 7.2,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.6021505376344086
+    },
+    {
+      "run": "r2plus1d-tube-gray-s1-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.3,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s1-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s1-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 8.0,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s1-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.6829268292682927
+    },
+    {
+      "run": "r2plus1d-tube-gray-s1-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.8,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.896551724137931
+    },
+    {
+      "run": "r2plus1d-tube-gray-s1-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 7.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s1-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 7.0,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.75
+    },
+    {
+      "run": "r2plus1d-tube-gray-s2-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s2-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s2-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 7.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s2-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.6829268292682927
+    },
+    {
+      "run": "r2plus1d-tube-gray-s2-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.8489208633093526
+    },
+    {
+      "run": "r2plus1d-tube-gray-s2-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 7.8,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-gray-s2-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 7.0,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.7128712871287128
+    },
+    {
+      "run": "r2plus1d-tube-mask-s0-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s0-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.0,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s0-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s0-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 4.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.4117647058823529
+    },
+    {
+      "run": "r2plus1d-tube-mask-s0-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.18181818181818182
+    },
+    {
+      "run": "r2plus1d-tube-mask-s0-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s0-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.5057471264367817
+    },
+    {
+      "run": "r2plus1d-tube-mask-s1-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s1-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s1-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s1-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.1,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.43023255813953487
+    },
+    {
+      "run": "r2plus1d-tube-mask-s1-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.4
+    },
+    {
+      "run": "r2plus1d-tube-mask-s1-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s1-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.0,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.631578947368421
+    },
+    {
+      "run": "r2plus1d-tube-mask-s2-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s2-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.8,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s2-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.5,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s2-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.2,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.49162011173184356
+    },
+    {
+      "run": "r2plus1d-tube-mask-s2-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.18181818181818182
+    },
+    {
+      "run": "r2plus1d-tube-mask-s2-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.2,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-mask-s2-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.2,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.5555555555555556
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s0-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.4,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s0-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s0-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s0-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 4.8,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.5638297872340425
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s0-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.7301587301587301
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s0-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.3,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s0-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.5227272727272727
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s1-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.3,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s1-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.6,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s1-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.4,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s1-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.0,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.6082474226804123
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s1-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.5,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.8059701492537313
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s1-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.2,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s1-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.5555555555555556
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s2-f0",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.5,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s2-f1",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s2-f2",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.7,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s2-f3",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 4.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.5638297872340425
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s2-f4",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 5.9,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.7096774193548387
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s2-f5",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 6.5,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.0
+    },
+    {
+      "run": "r2plus1d-tube-silhouette-s2-f6",
+      "parameters": 3598012,
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "minutes": 4.1,
+      "val_auc": NaN,
+      "roc_auc": NaN,
+      "balanced_accuracy": NaN,
+      "f1": 0.5869565217391305
+    }
+  ],
+  "references": {
+    "time of day": 0.936,
+    "empty shop": 0.906,
+    "clothing": 0.738,
+    "shop in tube": 0.592
+  },
+  "pooled": [
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "seeds": 3,
+      "clips": 485,
+      "sessions": 27,
+      "groups": 7,
+      "pooled_auc_mean": 0.68,
+      "pooled_auc_std": 0.014,
+      "seed_avg_auc": 0.69,
+      "session_auc": 0.844,
+      "ci95_low": 0.525,
+      "ci95_high": 0.806,
+      "balanced_accuracy_mean": 0.611,
+      "f1_mean": 0.633
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "seeds": 3,
+      "clips": 485,
+      "sessions": 27,
+      "groups": 7,
+      "pooled_auc_mean": 0.348,
+      "pooled_auc_std": 0.034,
+      "seed_avg_auc": 0.346,
+      "session_auc": 0.328,
+      "ci95_low": 0.084,
+      "ci95_high": 0.511,
+      "balanced_accuracy_mean": 0.371,
+      "f1_mean": 0.328
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "seeds": 3,
+      "clips": 485,
+      "sessions": 27,
+      "groups": 7,
+      "pooled_auc_mean": 0.588,
+      "pooled_auc_std": 0.016,
+      "seed_avg_auc": 0.59,
+      "session_auc": 0.594,
+      "ci95_low": 0.415,
+      "ci95_high": 0.694,
+      "balanced_accuracy_mean": 0.571,
+      "f1_mean": 0.541
+    }
+  ],
+  "splits": "splits_v2.json",
+  "recordings": [
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "recording": "R01",
+      "label": 0,
+      "clips": 90,
+      "correct_mean": 0.633,
+      "correct_std": 0.019,
+      "mean_logit": -0.511
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "recording": "R02",
+      "label": 0,
+      "clips": 81,
+      "correct_mean": 0.733,
+      "correct_std": 0.026,
+      "mean_logit": -0.735
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "recording": "R03",
+      "label": 0,
+      "clips": 9,
+      "correct_mean": 0.593,
+      "correct_std": 0.064,
+      "mean_logit": -0.396
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "recording": "R04",
+      "label": 1,
+      "clips": 135,
+      "correct_mean": 0.519,
+      "correct_std": 0.0,
+      "mean_logit": 0.106
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "recording": "R05",
+      "label": 1,
+      "clips": 80,
+      "correct_mean": 0.75,
+      "correct_std": 0.057,
+      "mean_logit": 0.596
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "recording": "R06",
+      "label": 0,
+      "clips": 25,
+      "correct_mean": 0.333,
+      "correct_std": 0.122,
+      "mean_logit": 0.292
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / gray",
+      "recording": "R07",
+      "label": 1,
+      "clips": 65,
+      "correct_mean": 0.528,
+      "correct_std": 0.087,
+      "mean_logit": 0.032
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "recording": "R01",
+      "label": 0,
+      "clips": 90,
+      "correct_mean": 0.374,
+      "correct_std": 0.023,
+      "mean_logit": 0.437
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "recording": "R02",
+      "label": 0,
+      "clips": 81,
+      "correct_mean": 0.72,
+      "correct_std": 0.019,
+      "mean_logit": -0.562
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "recording": "R03",
+      "label": 0,
+      "clips": 9,
+      "correct_mean": 0.481,
+      "correct_std": 0.128,
+      "mean_logit": -0.235
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "recording": "R04",
+      "label": 1,
+      "clips": 135,
+      "correct_mean": 0.286,
+      "correct_std": 0.035,
+      "mean_logit": -0.349
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "recording": "R05",
+      "label": 1,
+      "clips": 80,
+      "correct_mean": 0.15,
+      "correct_std": 0.087,
+      "mean_logit": -1.208
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "recording": "R06",
+      "label": 0,
+      "clips": 25,
+      "correct_mean": 0.0,
+      "correct_std": 0.0,
+      "mean_logit": 1.802
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / mask",
+      "recording": "R07",
+      "label": 1,
+      "clips": 65,
+      "correct_mean": 0.395,
+      "correct_std": 0.062,
+      "mean_logit": -0.367
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "recording": "R01",
+      "label": 0,
+      "clips": 90,
+      "correct_mean": 0.648,
+      "correct_std": 0.006,
+      "mean_logit": -0.445
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "recording": "R02",
+      "label": 0,
+      "clips": 81,
+      "correct_mean": 0.844,
+      "correct_std": 0.019,
+      "mean_logit": -0.705
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "recording": "R03",
+      "label": 0,
+      "clips": 9,
+      "correct_mean": 0.63,
+      "correct_std": 0.064,
+      "mean_logit": -0.406
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "recording": "R04",
+      "label": 1,
+      "clips": 135,
+      "correct_mean": 0.407,
+      "correct_std": 0.026,
+      "mean_logit": -0.18
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "recording": "R05",
+      "label": 1,
+      "clips": 80,
+      "correct_mean": 0.6,
+      "correct_std": 0.066,
+      "mean_logit": 0.108
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "recording": "R06",
+      "label": 0,
+      "clips": 25,
+      "correct_mean": 0.32,
+      "correct_std": 0.069,
+      "mean_logit": 0.209
+    },
+    {
+      "model": "r2plus1d",
+      "view": "tube / silhouette",
+      "recording": "R07",
+      "label": 1,
+      "clips": 65,
+      "correct_mean": 0.385,
+      "correct_std": 0.031,
+      "mean_logit": -0.319
+    }
+  ],
+  "checks": {
+    "every planned run finished": true
+  }
+}
