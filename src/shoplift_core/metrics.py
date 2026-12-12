@@ -124,11 +124,12 @@ def fold_table(results: pd.DataFrame, splits: dict, by=("model", "view")) -> tup
     """Paired-recording folds (Phase 4e): ROC-AUC inside each test fold, one model each.
 
     Returns (per_fold, summary). per_fold names the pair of each run; summary gives,
-    per model and view, the mean ± std of the fold ROC-AUCs, a 95% t-interval over the
-    folds, how many folds beat 0.5, and the mean balanced accuracy at logit 0.
+    per model and view, the mean ± std, min and max of the fold ROC-AUCs, how many folds
+    beat 0.5, and the mean balanced accuracy at logit 0. No confidence interval: the 9
+    folds reuse the same 7 recordings, so an interval over them would be far too narrow
+    (pure noise scores a 9-fold mean anywhere in about 0.44-0.56; see
+    trackb.evaluate.chance_band).
     """
-    from scipy import stats
-
     by = list(by)
     r = results.copy()
 
@@ -142,10 +143,9 @@ def fold_table(results: pd.DataFrame, splits: dict, by=("model", "view")) -> tup
     for key, g in r.groupby(by, sort=False):
         key = key if isinstance(key, tuple) else (key,)
         a = g["roc_auc"].dropna().to_numpy()
-        half = stats.t.ppf(0.975, len(a) - 1) * a.std(ddof=1) / np.sqrt(len(a)) if len(a) > 1 else float("nan")
         rows.append({**dict(zip(by, key)), "folds": len(a), "auc_mean": round(a.mean(), 3),
                      "auc_std": round(a.std(ddof=1), 3) if len(a) > 1 else float("nan"),
-                     "ci95_low": round(a.mean() - half, 3), "ci95_high": round(a.mean() + half, 3),
+                     "auc_min": round(a.min(), 3), "auc_max": round(a.max(), 3),
                      "folds_above_0.5": int((a > 0.5).sum()),
                      "balanced_accuracy_mean": round(g["balanced_accuracy"].mean(), 3)})
     return per_fold, pd.DataFrame(rows)

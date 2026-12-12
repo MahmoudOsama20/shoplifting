@@ -62,4 +62,4 @@ def test_fold_table():
     per_fold, summary = fold_table(results, splits)
     assert list(per_fold["pair"]) == ["R01 | R04", "R02 | R05"]
     r = summary.iloc[0]
-    assert r["auc_mean"] == 0.7 and r["folds_above_0.5"] == 2 and r["ci95_low"] < 0.7 < r["ci95_high"]
+    assert r["auc_mean"] == 0.7 and r["folds_above_0.5"] == 2 and r["auc_min"] == 0.6 and r["auc_max"] == 0.8
