@@ -1,0 +1,4 @@
+model,view,seeds,clips,sessions,pooled_auc_mean,pooled_auc_std,seed_avg_auc,ci95_low,ci95_high,balanced_accuracy_mean,f1_mean
+r2plus1d,tube / gray,3,485,27,0.693,0.087,0.756,0.649,0.849,0.623,0.634
+r2plus1d,tube / mask,3,485,27,0.563,0.189,0.628,0.458,0.774,0.563,0.558
+r2plus1d,tube / silhouette,3,485,27,0.603,0.032,0.636,0.494,0.754,0.572,0.608

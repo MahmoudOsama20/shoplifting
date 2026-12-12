@@ -1,0 +1,4 @@
+model,view,background,runs,roc_auc_mean,roc_auc_std,balanced_accuracy_mean,balanced_accuracy_std,f1_mean,f1_std
+r2plus1d,tube / gray,gray,15,0.696,0.17,0.618,0.11,0.6,0.146
+r2plus1d,tube / mask,mask,15,0.581,0.232,0.552,0.136,0.499,0.231
+r2plus1d,tube / silhouette,silhouette,15,0.658,0.122,0.598,0.078,0.607,0.197
