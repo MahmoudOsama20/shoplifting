@@ -1,0 +1,441 @@
+{
+  "phase": "phase6",
+  "commit": "a8c42ee",
+  "plan": {
+    "locked": "2026-12-12",
+    "rule": "Chosen from the Phase 5 development results only, before any stress-test prediction exists. Each model is trained once on all 485 development clips and scored once on the 152 stress-test clips. Nothing is tuned, added or dropped after the stress test is read.",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "score": "mean of the 3 seeds' logits per clip; a fusion averages its members' seed-mean logits after standardising each over the stress clips (no labels used)",
+    "threshold": 0.0,
+    "epochs": {
+      "attentive": 60,
+      "posenet": 80,
+      "r2plus1d": 30
+    },
+    "primary": "fusion_videomae_pose",
+    "finalists": [
+      {
+        "name": "fusion_videomae_pose",
+        "members": [
+          [
+            "videomae__gray",
+            "attentive"
+          ],
+          [
+            "pose",
+            "posenet"
+          ]
+        ],
+        "why": "best Phase 5 stream: 9-fold ROC-AUC 0.82, time-matched (R06) 0.66"
+      },
+      {
+        "name": "pose_posenet",
+        "members": [
+          [
+            "pose",
+            "posenet"
+          ]
+        ],
+        "why": "skeleton only, cannot see shelves, clock or clothes: 9-fold 0.80, R06 0.62"
+      },
+      {
+        "name": "track_a_r2plus1d_gray",
+        "members": [
+          [
+            "r2plus1d",
+            "gray"
+          ]
+        ],
+        "why": "Track A from scratch (Phase 4e): 9-fold 0.69, R06 0.57"
+      }
+    ],
+    "controls": [
+      {
+        "name": "clock_time",
+        "members": [
+          [
+            "clock_time",
+            "linear"
+          ]
+        ],
+        "expect": "at or below 0.5: the stress test puts shoplifting in the morning"
+      },
+      {
+        "name": "brightness",
+        "members": [
+          [
+            "brightness",
+            "linear"
+          ]
+        ],
+        "expect": "near or below 0.5"
+      },
+      {
+        "name": "videomae_shop",
+        "members": [
+          [
+            "videomae__shop",
+            "linear"
+          ]
+        ],
+        "expect": "near or below 0.5: the empty shop through the tube"
+      }
+    ],
+    "success": "a finalist recognises theft beyond the time of day if its stress ROC-AUC is above 0.5 with the whole session-bootstrap interval above 0.5, while clock_time is at or below 0.5"
+  },
+  "plan_sha256": "3c1faabb178f",
+  "quick": false,
+  "train_clips": 485,
+  "stress_clips": 152,
+  "results": [
+    {
+      "kind": "primary",
+      "name": "fusion_videomae_pose",
+      "clips": 152,
+      "roc_auc": 0.245,
+      "ci95_low": 0.162,
+      "ci95_high": 0.358,
+      "balanced_accuracy": 0.326,
+      "recall_shoplifting": 0.273,
+      "specificity": 0.38,
+      "per_seed_auc": [],
+      "auc_without_empty_clips": 0.234
+    },
+    {
+      "kind": "finalist",
+      "name": "pose_posenet",
+      "clips": 152,
+      "roc_auc": 0.28,
+      "ci95_low": 0.197,
+      "ci95_high": 0.352,
+      "balanced_accuracy": 0.328,
+      "recall_shoplifting": 0.341,
+      "specificity": 0.315,
+      "per_seed_auc": [
+        0.302,
+        0.268,
+        0.293
+      ],
+      "auc_without_empty_clips": 0.292
+    },
+    {
+      "kind": "finalist",
+      "name": "track_a_r2plus1d_gray",
+      "clips": 152,
+      "roc_auc": 0.334,
+      "ci95_low": 0.202,
+      "ci95_high": 0.503,
+      "balanced_accuracy": 0.339,
+      "recall_shoplifting": 0.114,
+      "specificity": 0.565,
+      "per_seed_auc": [
+        0.33,
+        0.348,
+        0.339
+      ],
+      "auc_without_empty_clips": 0.379
+    },
+    {
+      "kind": "control",
+      "name": "clock_time",
+      "clips": 152,
+      "roc_auc": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "balanced_accuracy": 0.227,
+      "recall_shoplifting": 0.0,
+      "specificity": 0.454,
+      "per_seed_auc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "auc_without_empty_clips": 0.0
+    },
+    {
+      "kind": "control",
+      "name": "brightness",
+      "clips": 152,
+      "roc_auc": 0.233,
+      "ci95_low": 0.106,
+      "ci95_high": 0.386,
+      "balanced_accuracy": 0.307,
+      "recall_shoplifting": 0.068,
+      "specificity": 0.546,
+      "per_seed_auc": [
+        0.233,
+        0.233,
+        0.233
+      ],
+      "auc_without_empty_clips": 0.243
+    },
+    {
+      "kind": "control",
+      "name": "videomae_shop",
+      "clips": 152,
+      "roc_auc": 0.245,
+      "ci95_low": 0.14,
+      "ci95_high": 0.378,
+      "balanced_accuracy": 0.318,
+      "recall_shoplifting": 0.182,
+      "specificity": 0.454,
+      "per_seed_auc": [
+        0.245,
+        0.245,
+        0.245
+      ],
+      "auc_without_empty_clips": 0.228
+    }
+  ],
+  "errors": [
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_91.mp4",
+      "session": "S12",
+      "clock": "10:59:43",
+      "logit": -1.5368060581373646
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_100.mp4",
+      "session": "S11",
+      "clock": "10:54:11",
+      "logit": -1.4878523432239175
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_95.mp4",
+      "session": "S11",
+      "clock": "10:50:09",
+      "logit": -1.4702280642537826
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_122.mp4",
+      "session": "S14",
+      "clock": "11:31:20",
+      "logit": -1.4280377290020874
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_117.mp4",
+      "session": "S13",
+      "clock": "11:26:06",
+      "logit": -1.419655002420148
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_88.mp4",
+      "session": "S11",
+      "clock": "10:57:50",
+      "logit": -1.412751588744599
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_123.mp4",
+      "session": "S14",
+      "clock": "11:31:59",
+      "logit": -1.4022100529067183
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_121.mp4",
+      "session": "S14",
+      "clock": "11:30:29",
+      "logit": -1.388276502683496
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_126.mp4",
+      "session": "S14",
+      "clock": "11:33:46",
+      "logit": -1.378187126037076
+    },
+    {
+      "name": "fusion_videomae_pose",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_101.mp4",
+      "session": "S11",
+      "clock": "10:55:35",
+      "logit": -1.3369970093143615
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_107.mp4",
+      "session": "S13",
+      "clock": "11:18:05",
+      "logit": -3.6417124271392822
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_91.mp4",
+      "session": "S12",
+      "clock": "10:59:43",
+      "logit": -3.547782023747762
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_100.mp4",
+      "session": "S11",
+      "clock": "10:54:11",
+      "logit": -3.35275928179423
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_95.mp4",
+      "session": "S11",
+      "clock": "10:50:09",
+      "logit": -3.3054840564727783
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_121.mp4",
+      "session": "S14",
+      "clock": "11:30:29",
+      "logit": -3.1037003993988037
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_88.mp4",
+      "session": "S11",
+      "clock": "10:57:50",
+      "logit": -3.1035119692484536
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_122.mp4",
+      "session": "S14",
+      "clock": "11:31:20",
+      "logit": -3.101437489191691
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_117.mp4",
+      "session": "S13",
+      "clock": "11:26:06",
+      "logit": -3.068517525990804
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_119.mp4",
+      "session": "S14",
+      "clock": "11:28:12",
+      "logit": -3.005847771962484
+    },
+    {
+      "name": "pose_posenet",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_123.mp4",
+      "session": "S14",
+      "clock": "11:31:59",
+      "logit": -2.98737899462382
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_125.mp4",
+      "session": "S14",
+      "clock": "11:33:23",
+      "logit": -4.111979166666667
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_96.mp4",
+      "session": "S11",
+      "clock": "10:50:38",
+      "logit": -3.380859375
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_87.mp4",
+      "session": "S11",
+      "clock": "10:57:21",
+      "logit": -3.2057291666666665
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_109.mp4",
+      "session": "S13",
+      "clock": "11:20:19",
+      "logit": -3.177734375
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "missed theft",
+      "rel_path": "shop lifters/shop_lifter_116.mp4",
+      "session": "S13",
+      "clock": "11:25:33",
+      "logit": -2.9231770833333335
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "false alarm",
+      "rel_path": "non shop lifters/shop_lifter_n_90.mp4",
+      "session": "S22",
+      "clock": "13:20:43",
+      "logit": 2.9114583333333335
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "false alarm",
+      "rel_path": "non shop lifters/shop_lifter_n_117.mp4",
+      "session": "S20",
+      "clock": "13:00:47",
+      "logit": 2.6569010416666665
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "false alarm",
+      "rel_path": "non shop lifters/shop_lifter_n_169.mp4",
+      "session": "S19",
+      "clock": "12:58:05",
+      "logit": 2.599609375
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "false alarm",
+      "rel_path": "non shop lifters/shop_lifter_n_168.mp4",
+      "session": "S19",
+      "clock": "12:57:38",
+      "logit": 2.5618489583333335
+    },
+    {
+      "name": "track_a_r2plus1d_gray",
+      "kind": "false alarm",
+      "rel_path": "non shop lifters/shop_lifter_n_91.mp4",
+      "session": "S22",
+      "clock": "13:21:13",
+      "logit": 2.50390625
+    }
+  ],
+  "checks": {
+    "plan file unchanged since it was locked": true,
+    "every entry of the plan scored": true,
+    "Track A trained with every seed": true
+  }
+}

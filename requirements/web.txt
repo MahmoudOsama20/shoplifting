@@ -1,9 +1,8 @@
-# Phase 7: Django app and worker, run on the laptop (CPU only).
-Django>=5.0
-djangorestframework
-celery>=5.4
-redis
-onnxruntime
+# The Django demo, run on the laptop (CPU only). PyTorch is NOT needed: the model runs in ONNX Runtime.
+Django>=5.0,<6
+onnxruntime>=1.17
 opencv-python-headless
 numpy
 pandas
+# Optional, to export a model locally instead of on Kaggle (tools/export_model.py) and to run the web tests:
+# torch onnx

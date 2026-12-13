@@ -1,0 +1,28 @@
+{% extends "detector/base.html" %}
+{% block content %}
+<h1>Upload a CCTV clip</h1>
+<div class="card notice">
+  <b>What this is.</b> A research demo of a model trained on one staged dataset (one camera, one shop, one day).
+  It gives a score and a timeline for a person to look at. It does <b>not</b> decide whether anybody stole anything:
+  on the locked stress test this model scored below chance, because it learned the time of day and the actors
+  instead of the theft. Never use it to accuse a person.
+</div>
+{% if problem %}<div class="card notice">{{ problem }}</div>{% endif %}
+<div class="card">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {{ form.video.errors }}
+    <p><input type="file" name="video" accept="video/*" required></p>
+    <p class="quiet">{{ form.video.help_text }}. MP4, AVI, MOV or MKV, at most 200 MB. Uploads are deleted after a few days; the scores are kept.</p>
+    <input type="submit" value="Score this video">
+  </form>
+</div>
+{% if meta %}<p class="quiet">Model: {{ meta.name }} ({{ meta.version }}), trained on {{ meta.trained_on }}.</p>{% endif %}
+{% if recent %}
+<h2>Recent</h2>
+<div class="card"><table>
+  {% for j in recent %}<tr><td><a href="{% url 'job' j.id %}">{{ j.original_name }}</a></td><td>{{ j.status }}</td>
+  <td>{% if j.status == 'done' %}{% if j.needs_review %}<span class="review">needs review</span>{% else %}no alert{% endif %}{% endif %}</td>
+  <td class="quiet">{{ j.created|date:"d M H:i" }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

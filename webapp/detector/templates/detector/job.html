@@ -1,0 +1,71 @@
+{% extends "detector/base.html" %}
+{% block title %}{{ job.original_name }} · Shoplifting review{% endblock %}
+{% block content %}
+<h1>{{ job.original_name }}</h1>
+
+{% if job.status == 'queued' or job.status == 'running' %}
+<div class="card" id="progress">
+  <p><b id="msg">{{ job.message|default:"waiting in the queue" }}</b></p>
+  <div class="bar"><i id="fill" style="width:{% widthratio job.progress 1 100 %}%"></i></div>
+  <p class="quiet">This page updates by itself. A 15-second clip takes about half a minute on a laptop CPU.</p>
+</div>
+<script>
+  (function poll() {
+    fetch("{% url 'api_job' job.id %}").then(r => r.json()).then(j => {
+      if (j.status === "done" || j.status === "failed") { location.reload(); return; }
+      document.getElementById("msg").textContent = j.message || "working";
+      document.getElementById("fill").style.width = Math.round(100 * j.progress) + "%";
+      setTimeout(poll, 1500);
+    }).catch(() => setTimeout(poll, 3000));
+  })();
+</script>
+
+{% elif job.status == 'failed' %}
+<div class="card notice"><b>The video could not be scored.</b><p class="quiet">{{ job.error }}</p></div>
+
+{% else %}
+{% with r=job.result %}
+<div class="card">
+  {% if r.needs_review %}
+    <div class="verdict review">Needs human review</div>
+    <p>The model's score is above its threshold for {{ r.events|length }} stretch{{ r.events|length|pluralize:"es" }} of this video. A person should watch {{ r.events|length|pluralize:"it,them" }}.</p>
+  {% else %}
+    <div class="verdict noalert">No alert</div>
+    <p>The model's score stays below its threshold. This is not a guarantee that nothing happened.</p>
+  {% endif %}
+  <p class="quiet">Score for the whole video {{ r.clip_score|floatformat:2 }} (threshold {{ r.threshold|floatformat:2 }}) ·
+     person found in {% widthratio r.person_found 1 100 %}% of the frames · {{ r.video.duration_s|floatformat:1 }} s video · scored in {{ r.seconds }} s</p>
+</div>
+
+<div class="card notice">
+  <b>How much to trust this.</b> {{ r.model.name }}.
+  {% if stress %}On the locked stress test (shoplifting filmed in the morning, normal clips at midday) it scored
+  ROC-AUC {{ stress.roc_auc|floatformat:2 }} (95% {{ stress.ci95.0|floatformat:2 }}–{{ stress.ci95.1|floatformat:2 }}): worse than chance. {% endif %}
+  Every model of the project followed the time of day and the actors of the training videos rather than the theft itself.
+  Treat the score as a demonstration of the pipeline, never as evidence about a person.
+</div>
+
+<h2>Score over time</h2>
+<div class="card">{{ svg }}
+  <p class="quiet">Each point scores a {{ r.windows.0.end_s|floatformat:0 }}-second window; shaded = flagged for review.</p>
+  {% if r.events %}<table><tr><th>Flagged stretch</th><th>Peak score</th></tr>
+    {% for e in r.events %}<tr><td>{{ e.start_s|floatformat:1 }} s – {{ e.end_s|floatformat:1 }} s</td><td>{{ e.peak|floatformat:2 }}</td></tr>{% endfor %}
+  </table>{% endif %}
+</div>
+
+<h2>Stills</h2>
+<div class="card">
+  {% if not job.video_deleted and job.video %}
+  <video src="{{ job.video.url }}" controls preload="metadata" style="width:100%;max-height:420px;background:#000;border-radius:6px"></video>
+  <p class="quiet">Some CCTV formats (MPEG-4 Part 2) do not play in browsers; the stills below always work.</p>
+  {% endif %}
+  <div class="thumbs">{% for t in thumbs %}
+    <figure class="{% if t.flagged %}flag{% endif %}"><img src="{{ t.url }}" alt="frame at {{ t.time_s }} s" loading="lazy"><figcaption>{{ t.time_s|floatformat:0 }} s{% if t.flagged %} · flagged{% endif %}</figcaption></figure>
+  {% endfor %}</div>
+</div>
+<p class="quiet"><a href="{% url 'api_job' job.id %}">Result as JSON</a> · model {{ job.model_version }}</p>
+{% endwith %}
+{% endif %}
+
+<form method="post" action="{% url 'job_delete' job.id %}">{% csrf_token %}<button class="link" type="submit">Delete this video and its result</button></form>
+{% endblock %}

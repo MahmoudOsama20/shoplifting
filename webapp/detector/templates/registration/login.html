@@ -1,0 +1,14 @@
+{% extends "detector/base.html" %}
+{% block content %}
+<h1>Log in</h1>
+<div class="card" style="max-width:380px">
+  <form method="post">{% csrf_token %}
+    {% if form.errors %}<p class="review">Wrong user name or password.</p>{% endif %}
+    <p><label>User name<br>{{ form.username }}</label></p>
+    <p><label>Password<br>{{ form.password }}</label></p>
+    <input type="submit" value="Log in">
+    <input type="hidden" name="next" value="{{ next }}">
+  </form>
+</div>
+<p class="quiet">No account yet? <code>python manage.py createsuperuser</code></p>
+{% endblock %}

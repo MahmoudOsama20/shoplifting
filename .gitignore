@@ -28,3 +28,4 @@ wandb/
 webapp/media/
 webapp/db.sqlite3
 .env
+webapp/models/current/

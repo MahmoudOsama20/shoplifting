@@ -1,0 +1,7 @@
+kind,name,clips,roc_auc,ci95_low,ci95_high,balanced_accuracy,recall_shoplifting,specificity,per_seed_auc,auc_without_empty_clips
+primary,fusion_videomae_pose,152,0.245,0.162,0.358,0.326,0.273,0.38,[],0.234
+finalist,pose_posenet,152,0.28,0.197,0.352,0.328,0.341,0.315,"[np.float64(0.302), np.float64(0.268), np.float64(0.293)]",0.292
+finalist,track_a_r2plus1d_gray,152,0.334,0.202,0.503,0.339,0.114,0.565,"[np.float64(0.33), np.float64(0.348), np.float64(0.339)]",0.379
+control,clock_time,152,0.0,0.0,0.0,0.227,0.0,0.454,"[np.float64(0.0), np.float64(0.0), np.float64(0.0)]",0.0
+control,brightness,152,0.233,0.106,0.386,0.307,0.068,0.546,"[np.float64(0.233), np.float64(0.233), np.float64(0.233)]",0.243
+control,videomae_shop,152,0.245,0.14,0.378,0.318,0.182,0.454,"[np.float64(0.245), np.float64(0.245), np.float64(0.245)]",0.228

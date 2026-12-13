@@ -1,0 +1,31 @@
+name,kind,rel_path,session,clock,logit
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_91.mp4,S12,10:59:43,-1.5368060581373646
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_100.mp4,S11,10:54:11,-1.4878523432239175
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_95.mp4,S11,10:50:09,-1.4702280642537826
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_122.mp4,S14,11:31:20,-1.4280377290020874
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_117.mp4,S13,11:26:06,-1.419655002420148
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_88.mp4,S11,10:57:50,-1.412751588744599
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_123.mp4,S14,11:31:59,-1.4022100529067183
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_121.mp4,S14,11:30:29,-1.388276502683496
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_126.mp4,S14,11:33:46,-1.378187126037076
+fusion_videomae_pose,missed theft,shop lifters/shop_lifter_101.mp4,S11,10:55:35,-1.3369970093143615
+pose_posenet,missed theft,shop lifters/shop_lifter_107.mp4,S13,11:18:05,-3.6417124271392822
+pose_posenet,missed theft,shop lifters/shop_lifter_91.mp4,S12,10:59:43,-3.547782023747762
+pose_posenet,missed theft,shop lifters/shop_lifter_100.mp4,S11,10:54:11,-3.35275928179423
+pose_posenet,missed theft,shop lifters/shop_lifter_95.mp4,S11,10:50:09,-3.3054840564727783
+pose_posenet,missed theft,shop lifters/shop_lifter_121.mp4,S14,11:30:29,-3.1037003993988037
+pose_posenet,missed theft,shop lifters/shop_lifter_88.mp4,S11,10:57:50,-3.1035119692484536
+pose_posenet,missed theft,shop lifters/shop_lifter_122.mp4,S14,11:31:20,-3.101437489191691
+pose_posenet,missed theft,shop lifters/shop_lifter_117.mp4,S13,11:26:06,-3.068517525990804
+pose_posenet,missed theft,shop lifters/shop_lifter_119.mp4,S14,11:28:12,-3.005847771962484
+pose_posenet,missed theft,shop lifters/shop_lifter_123.mp4,S14,11:31:59,-2.98737899462382
+track_a_r2plus1d_gray,missed theft,shop lifters/shop_lifter_125.mp4,S14,11:33:23,-4.111979166666667
+track_a_r2plus1d_gray,missed theft,shop lifters/shop_lifter_96.mp4,S11,10:50:38,-3.380859375
+track_a_r2plus1d_gray,missed theft,shop lifters/shop_lifter_87.mp4,S11,10:57:21,-3.2057291666666665
+track_a_r2plus1d_gray,missed theft,shop lifters/shop_lifter_109.mp4,S13,11:20:19,-3.177734375
+track_a_r2plus1d_gray,missed theft,shop lifters/shop_lifter_116.mp4,S13,11:25:33,-2.9231770833333335
+track_a_r2plus1d_gray,false alarm,non shop lifters/shop_lifter_n_90.mp4,S22,13:20:43,2.9114583333333335
+track_a_r2plus1d_gray,false alarm,non shop lifters/shop_lifter_n_117.mp4,S20,13:00:47,2.6569010416666665
+track_a_r2plus1d_gray,false alarm,non shop lifters/shop_lifter_n_169.mp4,S19,12:58:05,2.599609375
+track_a_r2plus1d_gray,false alarm,non shop lifters/shop_lifter_n_168.mp4,S19,12:57:38,2.5618489583333335
+track_a_r2plus1d_gray,false alarm,non shop lifters/shop_lifter_n_91.mp4,S22,13:21:13,2.50390625
