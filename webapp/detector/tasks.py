@@ -74,7 +74,8 @@ def process_job(job_id) -> None:
         path = job.video.path
         result = det.score(path, progress=progress)
         Job.objects.filter(pk=job_id).update(message="making stills", progress=0.92)
-        thumbs = det.thumbnails(path, Path(settings.MEDIA_ROOT) / "thumbs" / str(job.id))
+        every = 1.0 if result["video"]["duration_s"] <= 30 else 2.0
+        thumbs = det.thumbnails(path, Path(settings.MEDIA_ROOT) / "thumbs" / str(job.id), every_s=every)
         job.refresh_from_db()
         job.result, job.thumbnails = result, thumbs
         job.model_version = det.meta.get("version", "")

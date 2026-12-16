@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 import torch
 
-from shoplift_core.serve import Detector, events_from, probe_video, windows
+from shoplift_core.serve import Detector, events_from, probe_video, window_plan, windows
 
 REPO = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("export_model", REPO / "tools" / "export_model.py")
@@ -42,9 +42,10 @@ def test_export_and_score(tmp_path):
     assert abs(probe_video(video)["duration_s"] - 10) < 0.2
     det = Detector(out)
     steps = []
-    r = det.score(video, window_s=6, step_s=2, progress=lambda p, msg: steps.append(p))
+    r = det.score(video, progress=lambda p, msg: steps.append(p))
     assert 0 <= r["clip_score"] <= 1 and r["model"]["backend"] == "onnxruntime"
-    assert len(r["windows"]) >= 3 and r["windows"][-1]["end_s"] <= 10.1 and steps[-1] == 1.0
+    assert len(r["windows"]) >= 5 and r["windows"][-1]["end_s"] <= 10.1 and steps[-1] == 1.0 and r["window_s"] == 5.0
+    assert r["video"]["codec"] and isinstance(r["video"]["browser_playable"], bool)
     assert r["person_found"] > 0
     thumbs = det.thumbnails(video, tmp_path / "thumbs", every_s=2)
     assert len(thumbs) == 5 and (tmp_path / "thumbs" / thumbs[0]["file"]).exists()
@@ -61,7 +62,13 @@ def test_windows_and_events():
     assert windows(10, 60, 10) == [(0, 10)]
     w = windows(100, 60, 10)
     assert w[0] == (0, 60) and w[-1] == (40, 100)
-    t = np.arange(10, dtype=float)
-    p = np.array([0.1, 0.2, 0.8, 0.9, 0.85, 0.3, 0.2, 0.1, 0.9, 0.95])
-    ev = events_from(t, p, high=0.5, low=0.4)
-    assert len(ev) == 2 and ev[0]["start_s"] >= 1 and ev[1]["end_s"] >= 9 and ev[1]["end_s"] - ev[1]["start_s"] >= 2
+    # the clip of the bug report: 18 s, 9-s windows, high at both ends, low in the middle
+    centres = [4.55, 6.16, 7.78, 9.39, 11.01, 12.63, 13.64]
+    probs = [0.795, 0.737, 0.209, 0.248, 0.242, 0.548, 0.745]
+    ev = events_from(centres, probs, 18.02, high=0.5, low=0.4)
+    assert ev == [{"start_s": 0.0, "end_s": 6.97, "peak": 0.795}, {"start_s": 11.82, "end_s": 18.02, "peak": 0.745}]
+    assert all(a["end_s"] <= b["start_s"] for a, b in zip(ev, ev[1:]))        # never overlapping
+    assert events_from([4.04], [0.9], 8.0, high=0.5, low=0.4) == [{"start_s": 0.0, "end_s": 8.0, "peak": 0.9}]
+    assert events_from([1, 2, 3], [0.6, 0.45, 0.6], 4, high=0.5, low=0.4)[0]["end_s"] == 4     # hysteresis bridges a dip
+    w, s = window_plan(8.0)
+    assert w == 4.0 and 0.4 <= s <= 2 and window_plan(60.0) == (12.0, 2.0) and window_plan(3.0)[0] == 3.2

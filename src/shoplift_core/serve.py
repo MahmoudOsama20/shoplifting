@@ -37,6 +37,7 @@ from .data.tubes import BG_TARGET_FRAMES, process_clip, read_half_frames
 from .data.video import uniform_indices
 
 MAX_SECONDS = 600
+BROWSER_CODECS = {"avc1", "h264", "x264", "vp80", "vp90", "av01", "hev1", "hvc1"}   # MPEG-4 Part 2 (mp4v, xvid) is not
 
 
 def sigmoid(z):
@@ -51,11 +52,14 @@ def probe_video(path: str | Path) -> dict:
     fps = cap.get(cv2.CAP_PROP_FPS) or 0.0
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
     w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    code = int(cap.get(cv2.CAP_PROP_FOURCC) or 0)
+    codec = "".join(chr((code >> 8 * k) & 0xFF) for k in range(4)).strip("\x00 ").lower()
     ok, _ = cap.read()
     cap.release()
     if not ok or fps <= 0 or w <= 0:
         raise ValueError("the video has no readable frames")
-    return {"frames": n, "fps": float(fps), "width": w, "height": h, "duration_s": n / fps if n else 0.0}
+    return {"frames": n, "fps": float(fps), "width": w, "height": h, "duration_s": n / fps if n else 0.0,
+            "codec": codec, "browser_playable": codec in BROWSER_CODECS}
 
 
 def own_background(path: str | Path, n_frames: int) -> np.ndarray:
@@ -83,24 +87,39 @@ def windows(n: int, length: int, step: int) -> list[tuple[int, int]]:
     return [(s, s + length) for s in starts]
 
 
-def events_from(times: np.ndarray, probs: np.ndarray, high: float, low: float, min_s: float = 2.0) -> list[dict]:
-    """Segments where the smoothed score rises above `high` and stays above `low` (hysteresis)."""
-    if len(probs) == 0:
+def events_from(centres, probs, duration_s: float, high: float, low: float) -> list[dict]:
+    """Flagged stretches that follow the score curve and never overlap.
+
+    Each window's score stands for the slice of time around its centre, up to halfway to the
+    neighbouring centres (the first slice starts at 0, the last ends at the end of the video).
+    Slices are flagged with hysteresis: a stretch starts where the score reaches `high` and
+    continues while it stays at or above `low`; consecutive flagged slices merge.
+    """
+    c = np.asarray(centres, dtype=float)
+    p = np.asarray(probs, dtype=float)
+    if len(p) == 0:
         return []
-    p = np.convolve(np.pad(probs, 1, mode="edge"), np.ones(3) / 3, mode="valid") if len(probs) >= 3 else probs
-    out, start, peak = [], None, 0.0
-    for t, v in zip(times, p):
-        if start is None and v >= high:
-            start, peak = t, v
-        elif start is not None:
-            peak = max(peak, v)
-            if v < low:
-                out.append((start, t, peak))
-                start = None
-    if start is not None:
-        out.append((start, times[-1], peak))
-    return [{"start_s": round(float(a), 2), "end_s": round(float(max(b, a + min_s)), 2), "peak": round(float(k), 3)}
-            for a, b, k in out]
+    mids = (c[1:] + c[:-1]) / 2
+    lo = np.concatenate([[0.0], mids])
+    hi = np.concatenate([mids, [max(float(duration_s), float(c[-1]))]])
+    out, first = [], None
+    for k, v in enumerate(p):
+        if first is None and v >= high:
+            first = k
+        elif first is not None and v < low:
+            out.append((first, k - 1))
+            first = None
+    if first is not None:
+        out.append((first, len(p) - 1))
+    return [{"start_s": round(float(lo[a]), 2), "end_s": round(float(hi[b]), 2), "peak": round(float(p[a:b + 1].max()), 3)}
+            for a, b in out]
+
+
+def window_plan(duration_s: float, window_s: float | None = None, step_s: float | None = None) -> tuple[float, float]:
+    """Timeline windows: 12 s every 2 s, shorter for short videos (at least ~5 points), never under 3.2 s."""
+    w = window_s if window_s is not None else min(12.0, max(3.2, duration_s / 2))
+    s = step_s if step_s is not None else min(2.0, max(0.4, (duration_s - w) / 6 if duration_s > w else 0.4))
+    return w, s
 
 
 class Detector:
@@ -143,7 +162,7 @@ class Detector:
             out.append(self._run(((x - self.mean) / self.std).astype(np.float32)))
         return np.concatenate(out) if out else np.zeros(0)
 
-    def score(self, path: str | Path, window_s: float = 12.0, step_s: float = 2.0, progress=None) -> dict:
+    def score(self, path: str | Path, window_s: float | None = None, step_s: float | None = None, progress=None) -> dict:
         t0 = time.time()
         say = progress or (lambda *_: None)
         info = probe_video(path)
@@ -158,6 +177,7 @@ class Detector:
         say(0.5, "scoring")
         spans = eval_spans(n, self.t)                                   # the test-time clip score
         clip_logit = float(np.mean(self.logits([x[s] for s in spans])))
+        window_s, step_s = window_plan(info["duration_s"], window_s, step_s)
         L = max(self.t, int(round(window_s * TARGET_FPS)))
         S = max(1, int(round(step_s * TARGET_FPS)))
         win = windows(n, L, S)
@@ -174,7 +194,8 @@ class Detector:
             "windows": [{"start_s": round(a / fps_cached, 2), "end_s": round(b / fps_cached, 2),
                          "centre_s": round(float(m), 2), "score": round(float(p), 4)}
                         for (a, b), m, p in zip(win, centres, probs)],
-            "events": events_from(centres, probs, high=thr, low=max(0.0, thr - 0.1)),
+            "window_s": round(window_s, 2), "step_s": round(step_s, 2),
+            "events": events_from(centres, probs, info["duration_s"], high=thr, low=max(0.0, thr - 0.1)),
             "person_found": float(c["has_person"].mean()),
             "video": info, "model": self.describe(), "seconds": round(time.time() - t0, 1),
         }

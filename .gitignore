@@ -29,3 +29,8 @@ webapp/media/
 webapp/db.sqlite3
 .env
 webapp/models/current/
+
+# Local scratch, not part of the project
+Claude outputs/
+.claude/
+CLAUDE.md

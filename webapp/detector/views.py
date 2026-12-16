@@ -67,7 +67,14 @@ def job_detail(request, job_id):
     job = _own(request, job_id)
     ctx = {"job": job}
     if job.status == Job.DONE and job.result:
-        r = job.result
+        r = dict(job.result)
+        if r.get("windows"):                                  # recompute stretches, so older results use the current rule
+            from shoplift_core.serve import events_from
+            thr = float(r.get("threshold", 0.5))
+            r["events"] = events_from([w["centre_s"] for w in r["windows"]], [w["score"] for w in r["windows"]],
+                                      r.get("video", {}).get("duration_s", r["windows"][-1]["end_s"]),
+                                      high=thr, low=max(0.0, thr - 0.1))
+        ctx["r"] = r
         ctx["svg"] = mark_safe(timeline_svg(r))
         flagged = [(e["start_s"], e["end_s"]) for e in r.get("events", [])]
         ctx["thumbs"] = [{**t, "url": f"{job.thumbs_url}{t['file']}",

@@ -24,7 +24,7 @@
 <div class="card notice"><b>The video could not be scored.</b><p class="quiet">{{ job.error }}</p></div>
 
 {% else %}
-{% with r=job.result %}
+
 <div class="card">
   {% if r.needs_review %}
     <div class="verdict review">Needs human review</div>
@@ -47,7 +47,7 @@
 
 <h2>Score over time</h2>
 <div class="card">{{ svg }}
-  <p class="quiet">Each point scores a {{ r.windows.0.end_s|floatformat:0 }}-second window; shaded = flagged for review.</p>
+  <p class="quiet">Each point is the model's score for {{ r.window_s|default:r.windows.0.end_s|floatformat:1 }} seconds of video around it ({{ r.windows|length }} window{{ r.windows|length|pluralize }}); shaded = flagged for review.</p>
   {% if r.events %}<table><tr><th>Flagged stretch</th><th>Peak score</th></tr>
     {% for e in r.events %}<tr><td>{{ e.start_s|floatformat:1 }} s – {{ e.end_s|floatformat:1 }} s</td><td>{{ e.peak|floatformat:2 }}</td></tr>{% endfor %}
   </table>{% endif %}
@@ -56,15 +56,17 @@
 <h2>Stills</h2>
 <div class="card">
   {% if not job.video_deleted and job.video %}
-  <video src="{{ job.video.url }}" controls preload="metadata" style="width:100%;max-height:420px;background:#000;border-radius:6px"></video>
-  <p class="quiet">Some CCTV formats (MPEG-4 Part 2) do not play in browsers; the stills below always work.</p>
+    {% if r.video.browser_playable %}
+    <video src="{{ job.video.url }}" controls preload="metadata" style="width:100%;max-height:420px;background:#000;border-radius:6px"></video>
+    {% else %}
+    <p class="quiet">This video is {{ r.video.codec|default:"in a format"|upper }}, which browsers cannot play: <a href="{{ job.video.url }}" download>download it</a> to watch it in a video player, or use the stills.</p>
+    {% endif %}
   {% endif %}
   <div class="thumbs">{% for t in thumbs %}
     <figure class="{% if t.flagged %}flag{% endif %}"><img src="{{ t.url }}" alt="frame at {{ t.time_s }} s" loading="lazy"><figcaption>{{ t.time_s|floatformat:0 }} s{% if t.flagged %} · flagged{% endif %}</figcaption></figure>
   {% endfor %}</div>
 </div>
 <p class="quiet"><a href="{% url 'api_job' job.id %}">Result as JSON</a> · model {{ job.model_version }}</p>
-{% endwith %}
 {% endif %}
 
 <form method="post" action="{% url 'job_delete' job.id %}">{% csrf_token %}<button class="link" type="submit">Delete this video and its result</button></form>
